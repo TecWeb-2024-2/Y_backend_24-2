@@ -123,8 +123,23 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 > Finalmente, como equipo de desarrolladores, este proyecto representa una oportunidad única para mejorar nuestras habilidades en desarrollo web, juegos interactivos, manejo de datos en tiempo real (estados de las piezas, casillas y del chat) y el diseño de sistemas complejos. También, podría ser útil a futuro como un portafolio para demostrar nuestras capacidades personales en diseño de videojuegos y aplicaciones dinámicas.
 
 - **¿Quiénes son los usuarios objetivo de su aplicación?**
-> Buscamos alcanzar a usuarios de toda edad con interés en el ajedrez.
-
+> La aplicación está dirigida a usuarios de todas las edades, ya sea jugadores del Ajedrez clásico, nuevos jugadores o incluso personas que se adentran en el mundo de los videojuegos.
+> - **Jugadores de Ajedrez clásico:**  
+>   - **Perfil:** Jugadores que ya están familiarizados con el Ajedrez y buscan una experiencia innovadora dentro de un juego que ya conocen.
+>   - **Intereses:** Apreciarán la familiaridad del tablero y las piezas, pero se sentirán intrigados por las nuevas mecánicas de combate y habilidades especiales.
+>   - **Motivación:** Buscan una variante fresca y emocionante del Ajedrez, además de desafiarse a sí mismos en un entorno que combina la estrategia de Ajedrez con un toque moderno, lo que podría revitalizar su por el juego.
+> - **Jugadores de juegos de por turnos:**   
+>   - **Perfil:** Jugadores que disfrutan de juegos de estrategia como el mítico Pokemon por turnos, Fire Emblem, Final Fantasy Tactics o Fear and Hunger (no lo jueguen), y que valoran el control táctico y el "manejo de unidades" en escenarios de combate.
+>   - **Intereses:** Les interesará la parte de los combates por turnos, así como la capacidad de tomar decisiones estratégicas en combate y gestionar habilidades especiales de las piezas.
+>   - **Motivación:** Buscarán la emoción de enfrentarse a otros jugadores en un contexto de combates estratégicos con variables dinámicas.
+> - **Jugadores de juegos de mesa modernos:**   
+>   - **Perfil:** Personas que disfrutan de los juegos de mesa modernos y están interesados en mecánicas híbridas que combinan lo clásico con innovaciones.
+>   - **Intereses:** Apreciarán la combinación del tablero clásico del ajedrez con un sistema de combate por tunos, ya que les recordará a muchos juegos de mesa contemporáneos que mezclan temas y mecánicas.
+>   - **Motivación:** La mezcla de táctica y estrategia, junto con la variación de partidas, puede hacer que se enganchen al juego y busquen formar comunidades dentro de la app.
+> - **Jugadores nuevos o sociales/casuales:**  
+>   - **Perfil:** Jugadores que no están buscando una experiencia altamente competitiva o estratégica, sino más bien una forma de entretenimiento social que puedan disfrutar a su propio ritmo.
+>   - **Intereses:** El componente de chat de la partida y las interacciones entre jugadores les permitirá disfrutar de un juego menos intenso, mientras se comunican con sus amigos o nuevos oponentes.
+>   - **Motivación:** Estos jugadores buscan un juego fácil de entender, pero con suficiente profundidad para mantenerlo interesante en partidas ocasionales.
 
 ## Historia de Usuarios :busts_in_silhouette:
 
