@@ -15,12 +15,12 @@
 > Al estar en el rango de ataque al inicio del turno, el jugador que posee el turno puede decidir si iniciar el combate o no, en donde si decide iniciar el combate los jugadores entrarán en un sistema de combate por turnos, el cual, solo involucra una pieza contra contra. En este combate, la pieza atacante iniciará con ventaja sobre la pieza atacada, pero esto no significa que su victoria este asegurada, puesto que a diferencia de el Ajedrez clásico, los enfrentamientos no se resuelven instantáneamente, y aunque la pieza atacante tenga la ventaja, la otra pieza perfectamente puede poseer mejores atributos u otros factores decisivos que causen que esta salga victoriosa y elimine a la pieza atacante.  
 > Ahondando más en el sistema de combate por turnos, este sistema involucra el combate entre unicamente dos piezas del tablero como se mencionó anteriormente, en donde estas piezas pueden ser de un mismo tipo o diferente, ya sea un peón, torre, alfíl, entre otras. En el combate las piezas pueden únicamente atacar, aumentar sus puntos de defensa, dismunuir los puntos de denfensa de la pieza enemiga y lanzar una habilidad única correspondiente al tipo de pieza, pero esta última solo puede ser lanzada una vez por pieza durante toda la sesión.
 > Además, en relación al tablero, este contiene diferentes tipos de casillas. Estas casillas atribuyen ciertas características a la primera pieza que se pare sobre ella.
-> Finalmente, es importante mencionar el como finalizará una partida. Una partida se dará por finalizada cuando la pieza Rey de alguno de los dos jugadores sea eliminada, es decir, a diferencia de el Ajedrez clásico en donde basta con realizar un jaque mate para terminar el juego, en AkingDrez la pieza Rey se comporta igual que todas las demás, lo que quiere decir, que para eliminarla se debe iniciar un combate contra esta y ganarle. Cabe recalcar, que para iniciar un combate basta con que una pieza se encuentre en el rango de ataque de otra al inicio de un turno.
+> Finalmente, es importante mencionar el como finalizará una partida. Una partida se dará por finalizada cuando la pieza Rey de alguno de los dos jugadores sea eliminada, es decir, a diferencia de el Ajedrez clásico en donde basta con realizar un jaque mate para terminar el juego, en AkingDrez la pieza Rey se comporta igual que todas las demás, lo que quiere decir, que para eliminarla se debe iniciar un combate contra esta y ganarle. Cabe recalcar, que para iniciar un combate basta con que una pieza se encuentre en el rango de ataque de otra al inicio de un turno. Además, cuando se ingrese a un combate este únicamente finalizará cuando una pieza pierda todos sus puntos de vida, o con la única excepción de que una pieza en el combate sea un peón y utilice su habilidad única para escapar del combate.
 
 
 - **¿Qué características tiene el juego?**  
-> El **rango de movimiento**, **rango de ataque** y la **regla de transformación de los peones al llegar a la casilla inicial del oponente**, se > > mantienen sin cambios con respecto al Ajedrez casual, por lo que no se indagará sobre ello en las características siguientes.  
-> Además, en el juego existe la mecánica para acertar golpes críticos y fallar ataques. Estos golpes críticos equivalen a un aumento del 70% de > > los puntos de ataque actual de la pieza, y la probabilidad de fallar ataques equivale a un 30%.
+> El **rango de movimiento**, **rango de ataque** y la **regla de transformación de los peones al llegar a la casilla inicial del oponente**, se mantienen sin cambios con respecto al Ajedrez casual, por lo que no se indagará sobre ello en las características siguientes.  
+> Además, en el juego existe la mecánica para acertar golpes críticos y fallar ataques. Estos golpes críticos equivalen a un aumento del 70% de los puntos de ataque actual de la pieza, y la probabilidad de fallar ataques equivale a un 30%.
 
 1. **Carácterísticas y atributos de las piezas:**  
 
@@ -67,22 +67,26 @@
 >     - **Descripción:** Los puntos de vida y puntos de defensa de la torre aumentan en un 70% de sus estadísticas base durante 3 turnos del combate actual. Además, se aumenta los puntos de defensa de las piezas que se encuentren alrededor de esta en el perímetro de 1 casilla en un 30% de la defensa base de la pieza aliada durante los siguientes 3 turnos del jugador de la partida actual.
 
 2. **Carácterísticas y atributos de las casillas:**  
-> Las casillas en **AKingDrez** a diferencia de el Ajedrez clásico pueden tener diferentes carácterísticas y cualidades, pudiendo estas aumentar > > Los puntos de vida, puntos de defensa y puntos de daño de una pieza, pero nunca disminuir algun atributo.  
+> Las casillas en **AKingDrez** a diferencia de el Ajedrez clásico pueden tener diferentes carácterísticas y cualidades, pudiendo estas aumentar los puntos de vida, puntos de defensa y puntos de daño de una pieza, pero nunca disminuir algun atributo.  
+> Estas casillas aparecerán en las coordenadas correspondientes solo si no existe ninguna pieza antes en esta.  
 > Para describir este tipo de casillas únicas usaremos un **sistema de coordenadas alfanuméricas**, identificando primero una letra (columna) y un número (fila):
 > - Columnas (verticales): Se identifican con letras, desde la **a hasta la h**.  
 > - Fila (horizontales): Se identifican con números, desde el **1 al 8**.
 
-> - **Casillas de vida:** La pieza que se encuentra en la casilla recupera puntos de vida equivalente al 20% de su vida base de forma permanente, si ya tiene sus puntos de vida máximos, esta casilla no causa efecto.
->   - **Aparicion:** Estas casillas aparecerán en el turno 8 y turno 16 del juego. 
+> - **Casillas de vida:** La pieza que se encuentra en la casilla recupera puntos de vida equivalente al 20% de su vida base, si ya tiene sus puntos de vida máximos, esta casilla no causa efecto.  
+Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una pieza común.
+>   - **Aparicion:** Estas casillas aparecerán en los turnos múltiples de 8, es decir, el turno 8, turno 16, etc.
 >   - **Coordenadas:** (d4, e5)
 
-> - **Casillas de defensa:** La pieza que se encuentra en la casilla aumenta un 20% sus puntos de defensa base de forma permanente.
->   - **Aparicion:** Estas casillas aparecerán en el turno 8 y turno 16 del juego.
+> - **Casillas de defensa:** La pieza que se encuentra en la casilla aumenta un 20% sus puntos de defensa base.  
+Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una pieza común.
+>   - **Aparicion:** Estas casillas aparecerán en los turnos múltiples de 8, es decir, el turno 8, turno 16, etc.
 >   - **Coordenadas:** (d5, e4)
 
-> - **Casillas de ataque:** La pieza que se encuentra en la casilla aumenta un 20% sus puntos de ataque base de forma permanente.
->   - **Aparicion:** Estas casillas aparecerán en el turno 8 y turno 16 del juego.
->  - **Coordenadas:** (c4, f5)
+> - **Casillas de ataque:** La pieza que se encuentra en la casilla aumenta un 20% sus puntos de ataque base.  
+Esta casilla luego de ser utilizada por la pieza se consume y se convierte en una pieza común.
+>   - **Aparicion:** Estas casillas aparecerán en los turnos múltiples de 8, es decir, el turno 8, turno 16, etc.
+>   - **Coordenadas:** (b4, g5)
 
 
 3. **Fórmulas utilizadas en el juego:**
