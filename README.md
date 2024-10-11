@@ -109,17 +109,17 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 - **¿Cuál es el fin o la utilidad del proyecto?**
 > Como equipo, al proyecto le vemos un gran potencial en varios aspectos, tanto desde un punto de vista enfocado en la innovación en los juegos de mesa como en su aplicación tecnológica.  A continuación, se desglozarán algunos fines y/o utilidades:  
 > - **Innovación en juegos de mesa clásicos:**   
-> AKingDrez ofrece una nueva versión del Ajedrez, añadiendo elementos como el combate por tunos, habilidades especiales y nuevas mecánicas en las casillas del tablero, lo que lo convierte en una experiencia fresca y única.  
-> Este tipo de híbrido entre estrategia clásica y combates tácticos puede atraer tanto a jugadores tradicionales de ajedrez como a fanáticos de los juegos de estratega, o incluso a nuevos jugadores que buscan probar algo nuevo.  
+> AKingDrez ofrece una nueva versión del Ajedrez, añadiendo elementos como el combate por turnos, habilidades especiales y nuevas mecánicas en las casillas del tablero, lo que lo convierte en una experiencia fresca y única.  
+> Este tipo de híbrido entre estrategia clásica y combates tácticos puede atraer tanto a jugadores tradicionales de ajedrez como a fanáticos de los juegos de estrategía, o incluso a nuevos jugadores que buscan probar algo nuevo.  
 > Además, podría ser utilizado para introducir nuevas mecánicas en juegos clásicos de un estilo similar, permitiendo que antiguos jugadores redescubran el Ajedrez, mientras se atrae a nuevas generaciones.
-> - **Aplicación tecnológica:**
-> Desde un punto de vista tecnológico, este proyecto puede ser un excelente caso de estudio para el desarrollo de inteligencia artifical aplicada a juegos de estraregia. Implmenete un sistema de IA que no solo juegue Ajedrez, sino que también maneje los combates por tunos de manera eficiente, es un desafio interesante al que le vemos mucho margen como equipo y desarrolladores.
-> - **Educación y aprendizaje:**
+> - **Aplicación tecnológica:**  
+> Desde un punto de vista tecnológico, este proyecto puede ser un excelente caso de estudio para el desarrollo de inteligencia artifical aplicada a juegos de estrategia. Implementa un sistema de IA que no solo juegue Ajedrez, sino que también maneje los combates por tunos de manera eficiente, es un desafio interesante al que le vemos mucho margen como equipo y desarrolladores.
+> - **Educación y aprendizaje:**  
 > Al incorporar aspectos tácticos, los jugadores desarrollan habilidades de pensamiento estratégico y toma de desiciones en situaciones de combate. El juego exige que los jugadores analicen las estadísticas de cada pieza y decidan cuando es mejor atacar, defender o retirarse.
-> - **Diversión y entretenimiento competitivo:**
+> - **Diversión y entretenimiento competitivo:**  
 > Este proyecto puede expandirse hacia el juego competitivo, con el potencial de crear ligas o torneos en línea que combinen la lógica del Ajedrez con elementos de combate y habilidades especiales, lo cual es algo innovador.  
 > Además, el componente de chat entre dos jugadores y el sistema de combate dinámico puede potenciar el juego social y la competición estratégica, fomentando la interacción entre jugadores.
-> - **Desarrollo de equipo y profesional:**
+> - **Desarrollo de equipo y profesional:**  
 > Finalmente, como equipo de desarrolladores, este proyecto representa una oportunidad única para mejorar nuestras habilidades en desarrollo web, juegos interactivos, manejo de datos en tiempo real (estados de las piezas, casillas y del chat) y el diseño de sistemas complejos. También, podría ser útil a futuro como un portafolio para demostrar nuestras capacidades personales en diseño de videojuegos y aplicaciones dinámicas.
 
 - **¿Quiénes son los usuarios objetivo de su aplicación?**
