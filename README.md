@@ -13,8 +13,8 @@
 - **¿De qué trata el juego?**
 > El juego se desarrollará en un tablero de 8x8, con las piezas bases del Ajedrez clásico, con la diferencia de que las casillas afectarán en el desarrollo y el desempeño de una partida. Cada pieza tiene atributos únicos como puntos de vida  (HP), puntos de ataque (DMG) y puntos de defensa (DFS), lo que permite que los enfrentamientos y ataque entre piezas no se resuelvan instantáneamente.  
 > Al estar en el rango de ataque al inicio del turno, el jugador que posee el turno puede decidir si iniciar el combate o no, en donde si decide iniciar el combate los jugadores entrarán en un sistema de combate por turnos, el cual, solo involucra una pieza contra contra. En este combate, la pieza atacante iniciará con ventaja sobre la pieza atacada, pero esto no significa que su victoria este asegurada, puesto que a diferencia de el Ajedrez clásico, los enfrentamientos no se resuelven instantáneamente, y aunque la pieza atacante tenga la ventaja, la otra pieza perfectamente puede poseer mejores atributos u otros factores decisivos que causen que esta salga victoriosa y elimine a la pieza atacante.  
-> Ahondando más en el sistema de combate por turnos, este sistema involucra el combate entre unicamente dos piezas del tablero como se mencionó anteriormente, en donde estas piezas pueden ser de un mismo tipo o diferente, ya sea un peón, torre, alfíl, entre otras. En el combate las piezas pueden únicamente atacar, aumentar sus puntos de defensa, dismunuir los puntos de denfensa de la pieza enemiga y lanzar una habilidad única correspondiente al tipo de pieza, pero esta última solo puede ser lanzada una vez por pieza durante toda la sesión.
-> Además, en relación al tablero, este contiene diferentes tipos de casillas. Estas casillas atribuyen ciertas características a la primera pieza que se pare sobre ella.
+> Ahondando más en el sistema de combate por turnos, este sistema involucra el combate entre unicamente dos piezas del tablero como se mencionó anteriormente, en donde estas piezas pueden ser de un mismo tipo o diferente, ya sea un peón, torre, alfíl, entre otras. En el combate las piezas pueden únicamente atacar, aumentar sus puntos de defensa, dismunuir los puntos de denfensa de la pieza enemiga y lanzar una habilidad única correspondiente al tipo de pieza, pero esta última solo puede ser lanzada una vez por pieza durante toda la sesión.  
+> Además, en relación al tablero, este contiene diferentes tipos de casillas. Estas casillas atribuyen ciertas características a la primera pieza que se pare sobre ella.  
 > Finalmente, es importante mencionar el como finalizará una partida. Una partida se dará por finalizada cuando la pieza Rey de alguno de los dos jugadores sea eliminada, es decir, a diferencia de el Ajedrez clásico en donde basta con realizar un jaque mate para terminar el juego, en AkingDrez la pieza Rey se comporta igual que todas las demás, lo que quiere decir, que para eliminarla se debe iniciar un combate contra esta y ganarle. Cabe recalcar, que para iniciar un combate basta con que una pieza se encuentre en el rango de ataque de otra al inicio de un turno. Además, cuando se ingrese a un combate este únicamente finalizará cuando una pieza pierda todos sus puntos de vida, o con la única excepción de que una pieza en el combate sea un peón y utilice su habilidad única para escapar del combate.
 
 
@@ -107,7 +107,20 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 
 
 - **¿Cuál es el fin o la utilidad del proyecto?**
-> Buscamos proporcionar diversión a los jugadores por medio de una idea innovadora para disfrutar del clásico ajedrez de una forma diferente.
+> Como equipo, al proyecto le vemos un gran potencial en varios aspectos, tanto desde un punto de vista enfocado en la innovación en los juegos de mesa como en su aplicación tecnológica.  A continuación, se desglozarán algunos fines y/o utilidades:  
+> - **Innovación en juegos de mesa clásicos:**   
+> AKingDrez ofrece una nueva versión del Ajedrez, añadiendo elementos como el combate por tunos, habilidades especiales y nuevas mecánicas en las casillas del tablero, lo que lo convierte en una experiencia fresca y única.  
+> Este tipo de híbrido entre estrategia clásica y combates tácticos puede atraer tanto a jugadores tradicionales de ajedrez como a fanáticos de los juegos de estratega, o incluso a nuevos jugadores que buscan probar algo nuevo.  
+> Además, podría ser utilizado para introducir nuevas mecánicas en juegos clásicos de un estilo similar, permitiendo que antiguos jugadores redescubran el Ajedrez, mientras se atrae a nuevas generaciones.
+> - **Aplicación tecnológica:**
+> Desde un punto de vista tecnológico, este proyecto puede ser un excelente caso de estudio para el desarrollo de inteligencia artifical aplicada a juegos de estraregia. Implmenete un sistema de IA que no solo juegue Ajedrez, sino que también maneje los combates por tunos de manera eficiente, es un desafio interesante al que le vemos mucho margen como equipo y desarrolladores.
+> - **Educación y aprendizaje:**
+> Al incorporar aspectos tácticos, los jugadores desarrollan habilidades de pensamiento estratégico y toma de desiciones en situaciones de combate. El juego exige que los jugadores analicen las estadísticas de cada pieza y decidan cuando es mejor atacar, defender o retirarse.
+> - **Diversión y entretenimiento competitivo:**
+> Este proyecto puede expandirse hacia el juego competitivo, con el potencial de crear ligas o torneos en línea que combinen la lógica del Ajedrez con elementos de combate y habilidades especiales, lo cual es algo innovador.  
+> Además, el componente de chat entre dos jugadores y el sistema de combate dinámico puede potenciar el juego social y la competición estratégica, fomentando la interacción entre jugadores.
+> - **Desarrollo de equipo y profesional:**
+> Finalmente, como equipo de desarrolladores, este proyecto representa una oportunidad única para mejorar nuestras habilidades en desarrollo web, juegos interactivos, manejo de datos en tiempo real (estados de las piezas, casillas y del chat) y el diseño de sistemas complejos. También, podría ser útil a futuro como un portafolio para demostrar nuestras capacidades personales en diseño de videojuegos y aplicaciones dinámicas.
 
 - **¿Quiénes son los usuarios objetivo de su aplicación?**
 > Buscamos alcanzar a usuarios de toda edad con interés en el ajedrez.
