@@ -36,7 +36,7 @@
 >   - **Puntos de defensa:** 5
 >   - **Puntos de ataque:** 40
 >   - **Habilidad única:** *Filo imparable.*
->     -  **Descripción:** El alfíl con su gran velocidad y destreza ataca con su lanza a la pieza oponente directo en un punto vital, acertándole un golpe crítico potenciado equivalente a un aumento del 100% de sus puntos de ataque.
+>     -  **Descripción:** El alfíl con su gran velocidad y destreza ataca con su lanza a la pieza oponente directo en un punto vital, acertándole un golpe crítico potenciado equivalente a un aumento del 100% de sus puntos de ataque actuales.
 
 > - **Caballo:** Es la pieza más ágil del juego, además de contar con un gran daño y movilidad.
 >   - **Puntos de vida:** 50
@@ -127,9 +127,9 @@ Esta casilla luego de ser utilizada por la pieza se consume y se convierte en un
 > - **Jugadores de Ajedrez clásico:**  
 >   - **Perfil:** Jugadores que ya están familiarizados con el Ajedrez y buscan una experiencia innovadora dentro de un juego que ya conocen.
 >   - **Intereses:** Apreciarán la familiaridad del tablero y las piezas, pero se sentirán intrigados por las nuevas mecánicas de combate y habilidades especiales.
->   - **Motivación:** Buscan una variante fresca y emocionante del Ajedrez, además de desafiarse a sí mismos en un entorno que combina la estrategia de Ajedrez con un toque moderno, lo que podría revitalizar su por el juego.
-> - **Jugadores de juegos de por turnos:**   
->   - **Perfil:** Jugadores que disfrutan de juegos de estrategia como el mítico Pokemon por turnos, Fire Emblem, Final Fantasy Tactics o Fear and Hunger (no lo jueguen), y que valoran el control táctico y el "manejo de unidades" en escenarios de combate.
+>   - **Motivación:** Buscan una variante fresca y emocionante del Ajedrez, además de desafiarse a sí mismos en un entorno que combina la estrategia de Ajedrez con un toque moderno, lo que podría revitalizar su interés por el juego.
+> - **Jugadores de juegos por turnos:**   
+>   - **Perfil:** Jugadores que disfrutan de juegos de estrategia como el mítico Pokemon por turnos, Fire Emblem, Final Fantasy Tactics o Fear and Hunger ***(no lo jueguen)***, y que valoran el control táctico y el "manejo de unidades" en escenarios de combate.
 >   - **Intereses:** Les interesará la parte de los combates por turnos, así como la capacidad de tomar decisiones estratégicas en combate y gestionar habilidades especiales de las piezas.
 >   - **Motivación:** Buscarán la emoción de enfrentarse a otros jugadores en un contexto de combates estratégicos con variables dinámicas.
 > - **Jugadores de juegos de mesa modernos:**   
