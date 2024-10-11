@@ -8,15 +8,77 @@
 - **¿De qué se tratará el proyecto?**
 > Como equipo, se desarrollará un juego inspirado en el Ajedrez clásico, manteniendo algunas reglas base y añadiendo otras reglas nuevas junto con una jugabilidad diferente e innovadora.  
 > ***AKingDrez: Strategy & Combat***, el nuevo juego inspirado en el Ajedrez podría describirse como una fusión estratégica entre el Ajedrez clásico y un sistema de combates por turnos que introduce una capa táctica y dinámica adicional e innovadora. Aunque las piezas conservan sus reglas base como el movimiento y rango de ataque en el tablero, las mecánicas cambian radicalmente a consecuencia de otras reglas incorporadas en el tablero que pueden afectar las características y cualidades de las piezas, más aún cuando una pieza ataca a otra.
+
+
 - **¿De qué trata el juego?**
 > El juego se desarrollará en un tablero de 8x8, con las piezas bases del Ajedrez clásico, con la diferencia de que las casillas afectarán en el desarrollo y el desempeño de una partida. Cada pieza tiene atributos únicos como vida (HP), puntos de ataque (DMG) y defensa (DFS), lo que permite que los enfrentamientos y ataque entre piezas no se resuelvan instantáneamente.  
-> Al entrar en el rango de ataque, el jugador que posee el turno puede decidir si iniciar el combate o no, en donde si decide iniciar el combate los jugadores entrarán en un sistema de combate por turnos, el cual, solo involucra una pieza contra contra. En este combate, la pieza atacante iniciará con ventaja sobre la pieza atacada, pero esto no significa que su victoria este asegurada, puesto que a diferencia de el Ajedrez clásico, los enfrentamientos no se resuelven instantáneamente, y aunque la pieza atacante tenga la ventaja, la otra pieza perfectamente puede poseer mejores atributos u otros factores decisivos que causen que esta salga victoriosa y elimine a la pieza atacante.  
-> Ahondando más en el sistema de combate por turnos, este sistema involucra el combate entre unicamente dos piezas del tablero como se mencionó anteriormente, en donde estas piezas pueden de un mismo tipo o diferente, ya sea un peón, torre, alfíl, entre otras. En el combate las piezas pueden únicamente atacar, aumentar sus puntos de defensa, dismunuir los puntos de denfensa de la pieza enemiga y lanzar una habilidad única correspondiente al tipo de pieza, pero esta última solo puede ser lanzada una vez por pieza durante toda la sesión.
+> Al estar en el rango de ataque al inicio del turno, el jugador que posee el turno puede decidir si iniciar el combate o no, en donde si decide iniciar el combate los jugadores entrarán en un sistema de combate por turnos, el cual, solo involucra una pieza contra contra. En este combate, la pieza atacante iniciará con ventaja sobre la pieza atacada, pero esto no significa que su victoria este asegurada, puesto que a diferencia de el Ajedrez clásico, los enfrentamientos no se resuelven instantáneamente, y aunque la pieza atacante tenga la ventaja, la otra pieza perfectamente puede poseer mejores atributos u otros factores decisivos que causen que esta salga victoriosa y elimine a la pieza atacante.  
+> Ahondando más en el sistema de combate por turnos, este sistema involucra el combate entre unicamente dos piezas del tablero como se mencionó anteriormente, en donde estas piezas pueden ser de un mismo tipo o diferente, ya sea un peón, torre, alfíl, entre otras. En el combate las piezas pueden únicamente atacar, aumentar sus puntos de defensa, dismunuir los puntos de denfensa de la pieza enemiga y lanzar una habilidad única correspondiente al tipo de pieza, pero esta última solo puede ser lanzada una vez por pieza durante toda la sesión.
 > Además, en relación al tablero, este contiene diferentes tipos de casillas. Estas casillas atribuyen ciertas características a la primera pieza que se pare sobre ella.
-> Finalmente, es importante mencionar el como finalizará una partida. Una partida se dará por finalizada cuando la pieza Rey de alguno de los dos jugadores sea eliminada, es decir, a diferencia de el Ajedrez clásico en donde basta con realizar un jaque mate para terminar el juego, en AkingDrez la pieza Rey se comporta igual que todas las demás, lo que quiere decir, que para eliminarla se debe iniciar un combate contra esta y ganarle. Cabe recalcar, que para iniciar un combate basta con que una pieza se encuentre en el rango de ataque de otra.
-- **¿Qué características tiene el juego?**
+> Finalmente, es importante mencionar el como finalizará una partida. Una partida se dará por finalizada cuando la pieza Rey de alguno de los dos jugadores sea eliminada, es decir, a diferencia de el Ajedrez clásico en donde basta con realizar un jaque mate para terminar el juego, en AkingDrez la pieza Rey se comporta igual que todas las demás, lo que quiere decir, que para eliminarla se debe iniciar un combate contra esta y ganarle. Cabe recalcar, que para iniciar un combate basta con que una pieza se encuentre en el rango de ataque de otra al inicio de un turno.
+
+
+- **¿Qué características tiene el juego?**  
+El **rango de movimiento**, **rango de ataque** y la **regla de transformación de los peones al llegar a la casilla inicial del oponente**, se mantienen sin cambios con respecto al Ajedrez casual, por lo que no se indagará sobre ello en las características siguientes.  
+Además, en el juego existe la mecánica para acertar golpes críticos y fallar ataques. Estos golpes críticos equivalen a un aumento del 70% de los puntos de ataque actual de la pieza, y la probabilidad de fallar ataques equivale a un 30%.
+
 1. **Carácterísticas y atributos de las piezas:**  
-> - **Peón:** Es la pieza más débil del juego, pero también la más
+
+> - **Peón:** Es la pieza más débil del juego, pero también a la que más provecho se le puede sacar.
+>   - **Vida**: 15
+>   - **Defensa**: 5
+>   - **Puntos de ataque**: 5
+>   - **Habilidad única**: *Escape furtivo.*
+>     -  **Descripción:** El peón escapa del combate, moviéndose a la siguiente casilla disponible dentro del perímetro en 1 unidad. Prioriza las casillas en dirección al campo enemigo. Si una casilla está ocupada, busca en la siguiente disponible. Si las 8 casillas alrededor están ocupadas, el peón no puede activar la habilidad.
+
+> - **Alfíl:** Es la pieza con más daño del juego, pero no cuenta con mucha vida y defensa.
+>   - **Vida:** 30
+>   - **Defensa**: 5
+>   - **Puntos de ataque**: 40
+>   - **Habilidad única:** *Filo imparable.*
+>     -  **Descripción:** El alfíl con su gran velocidad y destreza ataca con su lanza a la pieza oponente directo en un punto vital, acentándole un golpe crítico potenciado equivalente a un aumento del 100% de sus puntos de ataque.
+
+> - **Caballo:** Es la pieza más ágil del juego, además de contar con un gran daño y movilidad.
+>   - **Vida**: 50
+>   - **Defensa**: 30
+>   - **Puntos de ataque**: 25
+>   - **Habilidad única**: *Carga con alabarda.*
+>     -  **Descripción:** El jinete carga con su alabarda y con una gran embestida ataca a la pieza oponente, ignorando el 50% de su defensa en el **turno actual**. Además reduce en un 30% su defensa de **forma permanente** durante el resto del juego.
+
+> - **Rey:** Es la pieza más importante del juego, siendo el estratega y líder de todas las piezas. Cuenta con estadísticas balanceadas y apoyo moral para sus aliados.
+>   - **Vida:** 70
+>   - **Defensa**: 50
+>   - **Puntos de ataque**: 30
+>   - **Habilidad única**: *Grito de batalla.*
+>     - **Descripción:** El rey realiza un grito alentador de batalla, el cual otorga un aumento en las estadísticas de las piezas que se encuentren alrededor de este en el perímetro de 1 casilla. Se aumenta los puntos de vida, defensa y ataque en un 30% de las **estadísticas base** de la pieza aliada durante el resto del juego.
+
+> - **Reina:** Es la pieza protectora del rey, y al igual que el mítico ajedrez, impone con solo mirarla.
+>   - **Vida:** 80
+>   - **Defensa**: 40
+>   - **Puntos de ataque**: 35
+>   - **Habilidad única**: *Dominancia bruta*
+>     - **Descripción:** La reina se aprovecha del momento de vulnerabilidad de la pieza oponente, que es cuando este tiene menos vida , y lo amenaza por convertirlo en su aliado. Este tiene una probabilidd de **((Vida máxima del enemigo - Vida actual del enemigo) / Vida máxima del enemigo) * 100** de ser dominado.
+
+
+> - **Torre:** Es la pieza con mayor vida y defensa del juego, ninguna pieza puede traspasar sus grandes muros e imponente defensa.
+>   - **Vida:** 100
+>   - **Defensa**: 80
+>   - **Puntos de ataque**: 5
+>   - **Habilidad única:** *Torre de Babel*
+>     - **Descripción:** La vida y defensa de la torre aumentan en un 70% de sus estadísticas base durante 3 turnos del combate actual. Además, se aumenta los puntos de defensa de las piezas que se encuentren alrededor de esta en el perímetro de 1 casilla en un 30% de la defensa base de la pieza aliada durante los siguientes 3 turnos del jugador de la partida actual.
+
+
+> - **Habilidades disponibles en el combate:**
+>   - **Ataque básico:** *(Puntos de ataque pieza)*
+>   - **Resiliencia:** Aumenta un **15%** la defensa actual de la pieza durante 2 turnos del combate actual. Solo se puede utilizar una vez por combate.
+>   - **Quebranta hombres:** Disminuye un **15%** la defensa actual de la pieza oponente durante 2 turnos del combate actual. Solo se puede utilizar una vez por combate.
+>   - **Habilidad única:** *(Habilidad única de la pieza)*
+
+> - **Fórmula de consumo de vida:**  
+>   - Daño recibido = Daño del atacante * (1 - (Defensa del defensor / (Defensa del defensor + 100)))
+
+> - **Fórmula de dominación del enemigo (habilidad única de la reina):**  
+>   - Probabilidad de dominación (%) = ((Vida máxima del enemigo - Vida actual del enemigo) / Vida máxima del enemigo) * 100
 
 
 - **¿Cuál es el fin o la utilidad del proyecto?**
