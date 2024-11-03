@@ -34,8 +34,8 @@ module.exports = (sequelize, DataTypes) => {
     time_limit: {
       type: DataTypes.TIME,
       defaultValue: '00:00:00',
+      allowNull: false,
       validate: {
-        notNull: true,  // won't allow null
         isValidTime(value) {
           const timeRegex = /^([0-1]\d|2[0-3]):([0-5]\d):([0-5]\d)$/;
           if (!timeRegex.test(value)) {
