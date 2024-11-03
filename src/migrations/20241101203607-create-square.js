@@ -17,9 +17,10 @@ module.exports = {
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
+        allowNull: false
       },
       row: {
-        type: Sequelize.STRING
+        type: Sequelize.INTEGER
       },
       column: {
         type: Sequelize.STRING
