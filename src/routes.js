@@ -1,5 +1,6 @@
 // import Router from 'koa-router';
 const Router = require('koa-router');
+const authRoutes = require('./routes/authentication.js')
 
 // Importar routers necesarios ...
 
@@ -14,5 +15,6 @@ const router = new Router();
 // Example
 // Conectamos el router de welcome al router principal
 router.use("/welcome", welcome.routes());
+router.use(authRoutes.routes());
 
 module.exports = router;
