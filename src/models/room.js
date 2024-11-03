@@ -6,12 +6,12 @@ module.exports = (sequelize, DataTypes) => {
   class Room extends Model {
     static associate(models) {
 
-      Room.belongTo(models.Player, {
+      Room.belongsTo(models.Player, {
         foreignKey: 'player1_id',
         as: 'player1',
       });
 
-      Room.belongTo(models.Player, {
+      Room.belongsTo(models.Player, {
         foreignKey: 'player2_id',
         as: 'player2',
       });
