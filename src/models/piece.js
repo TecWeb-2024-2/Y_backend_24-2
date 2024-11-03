@@ -54,7 +54,7 @@ module.exports = (sequelize, DataTypes) => {
         },
         len: {
           args: [0, 20],
-          msg: 'El nombre de la pieza debe tener entre 0 y 15 caracteres.'
+          msg: 'El nombre de la pieza debe tener entre 0 y 20 caracteres.'
         }
       }
     },
