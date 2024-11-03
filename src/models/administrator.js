@@ -14,7 +14,7 @@ module.exports = (sequelize, DataTypes) => {
       validate: {
         isAlphanumeric: {
           args: true,         // will only allow alphanumeric characters, so "_abc" will fail
-          msg: 'El nombre debe ser alphanumerico'
+          msg: 'El nombre debe ser alfanumérico'
         },
         len: {
           args: [2,10],       // only allow values with length between 2 and 10
