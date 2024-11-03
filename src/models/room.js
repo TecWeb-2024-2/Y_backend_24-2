@@ -2,6 +2,7 @@
 const {
   Model
 } = require('sequelize');
+
 module.exports = (sequelize, DataTypes) => {
   class Room extends Model {
     /**
@@ -10,17 +11,22 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      Room.belongTo(models.Player, {
-        foreignKey: 'player1_id',
-        foreignKey: 'player2_id',
-        as: 'player',
+      // Corregido a "belongsTo" y se separan las relaciones
+      Room.belongsTo(models.Player, {
+        foreignKey: 'player1_id', // Relación para player1
+        as: 'player1', // Alias para la relación
+      });
+      Room.belongsTo(models.Player, {
+        foreignKey: 'player2_id', // Relación para player2
+        as: 'player2', // Alias para la relación
       });
       Room.hasMany(models.Session, {
         foreignKey: 'room_id',
         as: 'sessions',
-      })
+      });
     }
   }
+
   Room.init({
     player1_id: DataTypes.INTEGER,
     player2_id: DataTypes.INTEGER
@@ -28,5 +34,6 @@ module.exports = (sequelize, DataTypes) => {
     sequelize,
     modelName: 'Room',
   });
+
   return Room;
 };
