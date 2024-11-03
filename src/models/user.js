@@ -28,9 +28,9 @@ module.exports = (sequelize, DataTypes) => {
     description: {
       type: DataTypes.STRING,
       validate: {
-        isAlpha: {
-          args: true,        // will only allow letters
-          msg: "La descripción solo debe contener letras."
+        isAlphanumeric: {
+          args: true,        // will only allow alphanumeric characters, so "_abc" will fail
+          msg: "La descripción solo debe contener letras y números."
         },
         len: {
           args: [0, 150],    // only allow values with length between 0 and 150
