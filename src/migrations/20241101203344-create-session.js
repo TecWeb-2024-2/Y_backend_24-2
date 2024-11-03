@@ -29,7 +29,7 @@ module.exports = {
         type: Sequelize.TIME
       },
       status: {
-        type: Sequelize.ENUM
+        type: Sequelize.ENUM('open', 'close', 'suspended')
       },
       createdAt: {
         allowNull: false,
