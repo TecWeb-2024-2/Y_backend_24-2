@@ -17,6 +17,7 @@ module.exports = {
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
+        allowNull: false
       },
       elapsed_time: {
         type: Sequelize.TIME
@@ -28,7 +29,7 @@ module.exports = {
         type: Sequelize.TIME
       },
       status: {
-        type: Sequelize.STRING
+        type: Sequelize.ENUM
       },
       createdAt: {
         allowNull: false,
