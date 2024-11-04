@@ -60,4 +60,24 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Delete combat
+router.delete('/:id', async (ctx) => {
+  try {
+      const combat = await Combat.findByPk(ctx.params.id);
+
+      if (!combat) {
+          ctx.status = 404;
+          ctx.body = { message: 'Combate no encontrado' };
+          return;
+      }
+
+      await combat.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Combate eliminado' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 module.exports = router;
