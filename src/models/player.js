@@ -30,26 +30,18 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
-        isAlphanumeric: {
-          args: true,
-          msg: 'El nombre solo debe contener letras y números'
-        },
         len: {
-          args: [2, 10],
-          msg: 'El nombre debe tener entre 2 y 10 caracteres'
+          args: [5, 100],
+          msg: 'El nombre debe tener entre 5 y 100 caracteres'
         },
       },
     },
     description: {
       type: DataTypes.STRING,
       validate: {
-        isAlphanumeric: {
-          args: true,
-          msg: "La descripción solo debe contener letras y números."
-        },
         len: {
-          args: [0, 150],
-          msg: "La descripción debe tener entre 0 y 150 caracteres."
+          args: [0, 255],
+          msg: "La descripción debe tener entre 0 y 255 caracteres."
         },
       },
     },
@@ -62,8 +54,8 @@ module.exports = (sequelize, DataTypes) => {
           msg: 'El email debe ser válido'
         },
         len: {
-          args: [0, 20],
-          msg: 'El email debe tener entre 0 y 20 caracteres'
+          args: [0, 80],
+          msg: 'El email debe tener entre 0 y 80 caracteres'
         },
       },
     },
@@ -86,9 +78,10 @@ module.exports = (sequelize, DataTypes) => {
           args: true,      // will only allow numbers
           msg: 'El nivel debe ser un número'
         },
-        min: {
-          args: 0,         // only allow values >= 0
-          msg: 'El nivel debe ser mayor o igual a 0'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El nivel debe ser mayor o igual a 0');
+          }
         },
       },
     },
@@ -101,9 +94,10 @@ module.exports = (sequelize, DataTypes) => {
           args: true,      // will only allow numbers
           msg: 'Los puntos de nivel deben ser un número'
         },
-        min: {
-          args: 0,         // only allow values >= 0
-          msg: 'Los puntos de nivel deben ser mayor o igual a 0'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('Los puntos de nivel deben ser mayor o igual a 0');
+          }
         },
       },
     },
