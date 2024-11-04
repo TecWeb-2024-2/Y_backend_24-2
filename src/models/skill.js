@@ -51,14 +51,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'La tasa de éxito debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'La tasa de éxito no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('La tasa de éxito no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'La tasa de éxito no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('La tasa de éxito no puede exceder 100.');
+          }
+        },
       }
     },
     percentage: {
@@ -68,14 +70,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El porcentaje debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El porcentaje no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El porcentaje no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'El porcentaje no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El porcentaje no puede exceder 100.');
+          }
+        },
       }
     },
     cooldown: {
@@ -85,10 +89,11 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El tiempo de recarga debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El tiempo de recarga no puede ser menor que 0.'
-        }
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El tiempo de recarga no puede ser menor que 0.');
+          }
+        },
       }
     }
   }, {
