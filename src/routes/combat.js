@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) combat
+router.put('/:id', async (ctx) => {
+  try {
+      const combat = await Combat.findByPk(ctx.params.id);
+      if (!combat) {
+          ctx.status = 404;
+          ctx.body = { error: 'Combate no encontrado' };
+          return;
+      }
+
+      await combat.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = combat;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete combat
 router.delete('/:id', async (ctx) => {
   try {
