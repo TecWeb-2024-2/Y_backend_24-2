@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) room
+router.put('/:id', async (ctx) => {
+  try {
+      const room = await Room.findByPk(ctx.params.id);
+      if (!room) {
+          ctx.status = 404;
+          ctx.body = { error: 'Sala no encontrada' };
+          return;
+      }
+
+      await room.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = room;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete room
 router.delete('/:id', async (ctx) => {
   try {
