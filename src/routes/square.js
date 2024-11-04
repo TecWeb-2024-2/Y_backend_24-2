@@ -60,4 +60,24 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Delete square
+router.delete('/:id', async (ctx) => {
+  try {
+      const square = await Square.findByPk(ctx.params.id);
+
+      if (!square) {
+          ctx.status = 404;
+          ctx.body = { message: 'Casilla no encontrada' };
+          return;
+      }
+
+      await square.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Casilla eliminada' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 module.exports = router;
