@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) squarestatus
+router.put('/:id', async (ctx) => {
+  try {
+      const squarestatus = await SquareStatus.findByPk(ctx.params.id);
+      if (!squarestatus) {
+          ctx.status = 404;
+          ctx.body = { error: 'Estado de casilla no encontrada' };
+          return;
+      }
+
+      await squarestatus.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = squarestatus;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete squarestatus
 router.delete('/:id', async (ctx) => {
   try {
