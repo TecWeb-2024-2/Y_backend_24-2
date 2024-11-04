@@ -59,4 +59,24 @@ router.post('/', async (ctx) => {
     }
 });
 
+// Delete administrator
+router.delete('/:id', async (ctx) => {
+    try {
+        const administrator = await Administrator.findByPk(ctx.params.id);
+  
+        if (!administrator) {
+            ctx.status = 404;
+            ctx.body = { message: 'Administrador no encontrado' };
+            return;
+        }
+  
+        await administrator.destroy();
+        ctx.status = 204;
+        ctx.body = { message: 'Administrador eliminado' };
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+  });
+
 module.exports = router;
