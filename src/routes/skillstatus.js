@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) skillstatus
+router.put('/:id', async (ctx) => {
+  try {
+      const skillstatus = await SkillStatus.findByPk(ctx.params.id);
+      if (!skillstatus) {
+          ctx.status = 404;
+          ctx.body = { error: 'Estado de habilidad no encontrada' };
+          return;
+      }
+
+      await skillstatus.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = skillstatus;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete skillstatus
 router.delete('/:id', async (ctx) => {
   try {
