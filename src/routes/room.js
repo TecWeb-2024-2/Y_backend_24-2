@@ -60,4 +60,24 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Delete room
+router.delete('/:id', async (ctx) => {
+  try {
+      const room = await Room.findByPk(ctx.params.id);
+
+      if (!room) {
+          ctx.status = 404;
+          ctx.body = { message: 'Sala no encontrada' };
+          return;
+      }
+
+      await room.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Sala eliminada' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 module.exports = router;
