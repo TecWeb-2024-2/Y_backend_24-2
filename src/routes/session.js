@@ -60,4 +60,24 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Delete session
+router.delete('/:id', async (ctx) => {
+  try {
+      const session = await Session.findByPk(ctx.params.id);
+
+      if (!session) {
+          ctx.status = 404;
+          ctx.body = { message: 'Sesión de juego no encontrada' };
+          return;
+      }
+
+      await session.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Sesión de juego eliminada' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 module.exports = router;
