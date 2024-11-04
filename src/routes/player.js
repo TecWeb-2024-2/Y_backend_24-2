@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) player
+router.put('/:id', async (ctx) => {
+  try {
+      const player = await Player.findByPk(ctx.params.id);
+      if (!player) {
+          ctx.status = 404;
+          ctx.body = { error: 'Jugador no encontrado' };
+          return;
+      }
+
+      await player.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = player;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete player
 router.delete('/:id', async (ctx) => {
   try {
