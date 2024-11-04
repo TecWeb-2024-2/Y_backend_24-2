@@ -60,4 +60,24 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Delete board
+router.delete('/:id', async (ctx) => {
+  try {
+      const board = await Board.findByPk(ctx.params.id);
+
+      if (!board) {
+          ctx.status = 404;
+          ctx.body = { message: 'Tablero no encontrado' };
+          return;
+      }
+
+      await board.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Tablero eliminado' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 module.exports = router;
