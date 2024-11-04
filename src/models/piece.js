@@ -49,6 +49,10 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
+        isIn: {
+          args: [['Rey', 'Reina', 'Torre', 'Alfil', 'Caballo', 'Peon']],
+          msg: 'El nombre de la pieza debe ser uno de los siguientes: Rey, Reina, Torre, Alfil, Caballo o Peon.'
+        },
         notEmpty: {
           msg: 'El nombre de la pieza no puede estar vacío.'
         },
@@ -75,14 +79,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'La vida debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'La vida debe ser al menos 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('La vida debe ser al menos 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'La vida no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('La vida no puede exceder 100.');
+          }
+        },
       }
     },
     atack: {
@@ -92,14 +98,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El ataque debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El ataque debe ser al menos 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El ataque debe ser al menos 0.');
+          }
         },
-        max: {
-          args: 100, 
-          msg: 'El ataque no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El ataque no puede exceder 100.');
+          }
+        },
       }
     },
     defense: {
@@ -109,14 +117,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'La defensa debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'La defensa debe ser al menos 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('La defensa debe ser al menos 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'La defensa no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('La defensa no puede exceder 100.');
+          }
+        },
       }
     },
     critical_percentage: {
@@ -127,14 +137,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El porcentaje crítico debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El porcentaje crítico debe ser al menos 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El porcentaje crítico debe ser al menos 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'El porcentaje crítico no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El porcentaje crítico no puede exceder 100.');
+          }
+        },
       }
     },
     miss_percentage: {
@@ -145,14 +157,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El porcentaje de fallo debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El porcentaje de fallo debe ser al menos 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El porcentaje de fallo debe ser al menos 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'El porcentaje de fallo no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El porcentaje de fallo no puede exceder 100.');
+          }
+        },
       }
     },
     movement_range: {
@@ -162,14 +176,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El rango de movimiento debe ser un número entero.'
         },
-        min: {
-          args: 1,
-          msg: 'El rango de movimiento debe ser al menos 1.'
+        isGreaterEqualThanMin(value) {
+          if (value < 1) {
+            throw new Error('El rango de movimiento debe ser al menos 1.');
+          }
         },
-        max: {
-          args: 8, // Board size
-          msg: 'El rango de movimiento no puede exceder 8.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 8) {
+            throw new Error('El rango de movimiento no puede exceder 8.');
+          }
+        },
       }
     },
     atack_range: {
@@ -179,14 +195,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El rango de ataque debe ser un número entero.'
         },
-        min: {
-          args: 1,
-          msg: 'El rango de ataque debe ser al menos 1.'
+        isGreaterEqualThanMin(value) {
+          if (value < 1) {
+            throw new Error('El rango de ataque debe ser al menos 1.');
+          }
         },
-        max: {
-          args: 8, // Board size
-          msg: 'El rango de ataque no puede exceder 8.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 8) {
+            throw new Error('El rango de ataque no puede exceder 8.');
+          }
+        },
       }
     }
   }, {
