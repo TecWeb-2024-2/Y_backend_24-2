@@ -26,14 +26,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'La vida actual debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'La vida actual no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('La vida actual no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'La vida actual no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('La vida actual no puede exceder 100.');
+          }
+        },
       }
     },
     actual_defense: {
@@ -42,14 +44,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'La defensa actual debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'La defensa actual no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('La defensa actual no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'La defensa actual no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('La defensa actual no puede exceder 100.');
+          }
+        },
       }
     },
     actual_atack: {
@@ -58,14 +62,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El ataque actual debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El ataque actual no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El ataque actual no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'El ataque actual no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El ataque actual no puede exceder 100.');
+          }
+        },
       }
     },
     actual_critical_percentage: {
@@ -75,14 +81,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El porcentaje crítico actual debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El porcentaje crítico actual no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El porcentaje crítico actual no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'El porcentaje crítico actual no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El porcentaje crítico actual no puede exceder 100.');
+          }
+        },
       }
     },
     actual_miss_percentage: {
@@ -92,14 +100,16 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El porcentaje de fallo actual debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El porcentaje de fallo actual no puede ser menor que 0.'
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El porcentaje de fallo actual no puede ser menor que 0.');
+          }
         },
-        max: {
-          args: 100,
-          msg: 'El porcentaje de fallo actual no puede exceder 100.'
-        }
+        isLesserEqualThanMax(value) {
+          if (value > 100) {
+            throw new Error('El porcentaje de fallo actual no puede exceder 100.');
+          }
+        },
       }
     },
     defeated_pieces: {
@@ -110,10 +120,11 @@ module.exports = (sequelize, DataTypes) => {
         isInt: {
           msg: 'El número de piezas derrotadas debe ser un número entero.'
         },
-        min: {
-          args: 0,
-          msg: 'El número de piezas derrotadas no puede ser menor que 0.'
-        }
+        isGreaterEqualThanMin(value) {
+          if (value < 0) {
+            throw new Error('El número de piezas derrotadas no puede ser menor que 0.');
+          }
+        },
       }
     }
   }, {
