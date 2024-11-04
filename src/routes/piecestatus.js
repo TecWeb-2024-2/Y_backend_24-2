@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) piecestatus
+router.put('/:id', async (ctx) => {
+  try {
+      const piecestatus = await PieceStatus.findByPk(ctx.params.id);
+      if (!piecestatus) {
+          ctx.status = 404;
+          ctx.body = { error: 'Estado de pieza no encontrada' };
+          return;
+      }
+
+      await piecestatus.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = piecestatus;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete piecestatus
 router.delete('/:id', async (ctx) => {
   try {

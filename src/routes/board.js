@@ -60,6 +60,25 @@ router.post('/', async (ctx) => {
   }
 });
 
+// Put (update) board
+router.put('/:id', async (ctx) => {
+  try {
+      const board = await Board.findByPk(ctx.params.id);
+      if (!board) {
+          ctx.status = 404;
+          ctx.body = { error: 'Tablero no encontrado' };
+          return;
+      }
+
+      await board.update(ctx.request.body);
+      ctx.status = 200;
+      ctx.body = board;
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
+
 // Delete board
 router.delete('/:id', async (ctx) => {
   try {
