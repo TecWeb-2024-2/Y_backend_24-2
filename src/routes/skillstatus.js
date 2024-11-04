@@ -1,7 +1,83 @@
 const Router = require('koa-router');
+const { SkillStatus } = require('../models');
+
 
 const router = new Router();
 
+
 /* RUTAS */
+
+// Get all skillstatuses
+router.get('/', async (ctx) => {
+  try {
+    const skillstatuses = await SkillStatus.findAll();
+    // SkillStatuses empty
+    if (skillstatuses.length === 0) {
+      ctx.status = 404;
+      ctx.body = { message: 'No se encontraron estados de habilidad' };
+    }
+    else {
+      ctx.status = 200;
+      ctx.body = skillstatuses;
+    }
+  }
+  catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+});
+
+// Get skillstatus by id
+router.get('/:id', async (ctx) => {
+  try {
+    const skillstatus = await SkillStatus.findByPk(ctx.params.id);
+    // SkillStatus not found
+    if (!skillstatus) {
+      ctx.status = 404;
+      ctx.body = { message: 'Estado de habilidad no encontrada' };
+    }
+    else {
+      ctx.status = 200;
+      ctx.body = skillstatus;
+    }
+  }
+  catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+});
+
+// Post skillstatus
+router.post('/', async (ctx) => {
+  try {
+    const skillstatus = await SkillStatus.create(ctx.request.body);
+    ctx.status = 201;
+    ctx.body = skillstatus;
+  }
+  catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+});
+
+// Delete skillstatus
+router.delete('/:id', async (ctx) => {
+  try {
+      const skillstatus = await SkillStatus.findByPk(ctx.params.id);
+      
+      if (!skillstatus) {
+          ctx.status = 404;
+          ctx.body = { message: 'Estado de habilidad no encontrada' };
+          return;
+      }
+
+      await skillstatus.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Estado de habilidad eliminada' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
 
 module.exports = router;
