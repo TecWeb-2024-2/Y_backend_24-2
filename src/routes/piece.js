@@ -45,7 +45,7 @@ router.get('/:id', async (ctx) => {
     ctx.status = 500;
     ctx.body = { error: error.message };
   }
-})
+});
 
 // Post piece
 router.post('/', async (ctx) => {
@@ -58,6 +58,26 @@ router.post('/', async (ctx) => {
     ctx.status = 500;
     ctx.body = { error: error.message };
   }
-})
+});
+
+// Delete piece
+router.delete('/:id', async (ctx) => {
+  try {
+      const piece = await Piece.findByPk(ctx.params.id);
+
+      if (!piece) {
+          ctx.status = 404;
+          ctx.body = { message: 'Pieza no encontrada' };
+          return;
+      }
+
+      await piece.destroy();
+      ctx.status = 204;
+      ctx.body = { message: 'Pieza eliminada' };
+  } catch (error) {
+      ctx.status = 500;
+      ctx.body = { error: error.message };
+  }
+});
 
 module.exports = router;
