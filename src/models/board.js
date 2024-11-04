@@ -29,13 +29,15 @@ module.exports = (sequelize, DataTypes) => {
           args: true,    // will only allow numbers
           msg: 'La cantidad de piezas debe ser un número',
         },
-        max: {
-          args: 32,      // only allow values <= 32
-          msg: 'La cantidad de piezas no puede ser mayor a 32',
+        isGreaterThanMin(value) {
+          if (value < 0) {
+            throw new Error('La cantidad de piezas no puede ser menor a 0');
+          }
         },
-        min: {
-          args: 0,       // only allow values >= 0
-          msg: 'La cantidad de piezas no puede ser menor a 0',
+        isLesserThanMax(value) {
+          if (value > 32) {
+            throw new Error('La cantidad de piezas no puede ser mayor a 32');
+          }
         },
       },
     },
