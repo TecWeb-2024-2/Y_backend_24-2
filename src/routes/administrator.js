@@ -65,7 +65,7 @@ router.post('/', async (ctx) => {
        // Error de servidor.
        else {
             ctx.status = 500;
-            ctx.body = { error: 'Error en el servidor', message: error.message };
+            ctx.body = { error: 'Error en el servidor' };
         }
     }
 });
