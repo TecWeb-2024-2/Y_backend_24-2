@@ -59,4 +59,24 @@ router.post('/', async (ctx) => {
     }
 });
 
+// Delete user
+router.delete('/:id', async (ctx) => {
+    try {
+        const user = await User.findByPk(ctx.params.id);
+  
+        if (!user) {
+            ctx.status = 404;
+            ctx.body = { message: 'Usuario no encontrado' };
+            return;
+        }
+  
+        await user.destroy();
+        ctx.status = 204;
+        ctx.body = { message: 'Usuario eliminado' };
+    } catch (error) {
+        ctx.status = 500;
+        ctx.body = { error: error.message };
+    }
+  });
+
 module.exports = router;
