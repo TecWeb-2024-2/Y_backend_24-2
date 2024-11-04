@@ -14,8 +14,8 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       validate: {
         len: {
-          args: [2, 150],
-          msg: 'El nombre debe tener entre 2 y 150 caracteres'
+          args: [5, 100],
+          msg: 'El nombre debe tener entre 5 y 100 caracteres'
         },
       },
     },
@@ -24,7 +24,7 @@ module.exports = (sequelize, DataTypes) => {
       validate: {
         len: {
           args: [0, 255],
-          msg: "La descripción debe tener entre 0 y 150 caracteres."
+          msg: "La descripción debe tener entre 0 y 255 caracteres."
         },
       },
     },
@@ -37,8 +37,8 @@ module.exports = (sequelize, DataTypes) => {
           msg: 'El email debe ser válido'
         },
         len: {
-          args: [0, 150],
-          msg: 'El email debe tener entre 0 y 20 caracteres'
+          args: [0, 80],
+          msg: 'El email debe tener entre 0 y 80 caracteres'
         },
       },
     },
