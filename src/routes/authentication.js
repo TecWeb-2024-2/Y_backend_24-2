@@ -26,7 +26,8 @@ router.post("authentication.signup", '/signup', async (ctx) => {
         user = await User.create({
             name: authInfo.username,
             email: authInfo.email,
-            password: hashPassword
+            password: hashPassword,
+            description: authInfo.description
         });
         ctx.body = {
             username: user.name,
