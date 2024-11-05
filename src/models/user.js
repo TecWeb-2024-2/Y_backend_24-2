@@ -21,6 +21,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     description: {
       type: DataTypes.STRING,
+      allowNull: true,
       validate: {
         len: {
           args: [0, 255],
