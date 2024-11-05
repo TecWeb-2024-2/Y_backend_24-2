@@ -17,6 +17,7 @@ module.exports = {
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
+        allowNull: true
       },
       player2_id: {
         type: Sequelize.INTEGER,
@@ -26,6 +27,7 @@ module.exports = {
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
+        allowNull: true
       },
       createdAt: {
         allowNull: false,

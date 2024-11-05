@@ -4,21 +4,58 @@ const {
 } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Administrator extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      // define association here
     }
   }
+
   Administrator.init({
-    name: DataTypes.STRING,
-    description: DataTypes.STRING,
-    email: DataTypes.STRING,
-    password: DataTypes.STRING,
-    designated_areas: DataTypes.STRING
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      validate: {
+        len: {
+          args: [5, 100],
+          msg: 'El nombre debe tener entre 5 y 100 caracteres'
+        },
+      },
+    },
+    description: {
+      type: DataTypes.STRING,
+      validate: {
+        len: {
+          args: [0, 255],
+          msg: "La descripción debe tener entre 0 y 255 caracteres."
+        },
+      },
+    },
+    email: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      validate: {
+        isEmail: {
+          args: true,
+          msg: 'El email debe ser válido'
+        },
+        len: {
+          args: [0, 80],
+          msg: 'El email debe tener entre 0 y 80 caracteres'
+        },
+      },
+    },
+    password: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      validate: {
+        len: {
+          args: [6, 20],
+          msg: 'La contraseña debe tener entre 6 y 20 caracteres'
+        },
+      },
+    },
+    designated_areas: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
   }, {
     sequelize,
     modelName: 'Administrator',

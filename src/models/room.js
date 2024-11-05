@@ -5,25 +5,23 @@ const {
 
 module.exports = (sequelize, DataTypes) => {
   class Room extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
+    
     static associate(models) {
-      // Corregido a "belongsTo" y se separan las relaciones
       Room.belongsTo(models.Player, {
-        foreignKey: 'player1_id', // Relación para player1
-        as: 'player1', // Alias para la relación
+        foreignKey: 'player1_id',
+        as: 'player1',
       });
+
       Room.belongsTo(models.Player, {
-        foreignKey: 'player2_id', // Relación para player2
-        as: 'player2', // Alias para la relación
+        foreignKey: 'player2_id',
+        as: 'player2',
       });
+    
       Room.hasMany(models.Session, {
         foreignKey: 'room_id',
         as: 'sessions',
-      });
+        onDelete: 'CASCADE',
+      })
     }
   }
 

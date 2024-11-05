@@ -17,8 +17,12 @@ module.exports = {
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
+        allowNull: true
       },
       name: {
+        type: Sequelize.STRING
+      },
+      color: {
         type: Sequelize.STRING
       },
       life: {
