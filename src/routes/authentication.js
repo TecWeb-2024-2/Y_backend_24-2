@@ -1,6 +1,7 @@
 const Router = require('koa-router');
 var jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
+const bcrypt = require('bcrypt');
 
 dotenv.config();
 
@@ -15,10 +16,12 @@ router.post("authentication.signup", '/signup', async (ctx) =>{
         return;
     }
     try {
+        const saltRounds = 10;
+        const hashPassword = await bcrypt.hash(authInfo.password, saltRounds);
         user = await ctx.orm.User.create({
             name: authInfo.username,
             email: authInfo.email,
-            password: authInfo.password
+            password: hashPassword
         })
     } catch (error) {
         ctx.body = error;
@@ -48,7 +51,10 @@ router.post("authentication.login", "/login", async (ctx) => {
         ctx.status = 400;
         return;
     }
-    if (user.password == authInfo.password){
+
+    const validPassword = await bcrypt.compare(authInfo.password, user.password)
+
+    if (validPassword){
         ctx.body = {
             username: user.name,
             email: user.email,
