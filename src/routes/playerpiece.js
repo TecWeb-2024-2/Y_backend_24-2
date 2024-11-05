@@ -55,8 +55,19 @@ router.post('/', async (ctx) => {
     ctx.body = playerpiece;
   }
   catch (error) {
-    ctx.status = 500;
-    ctx.body = { error: error.message };
+    // Error de validación.
+    if (error.name === 'SequelizeValidationError') {
+      ctx.status = 422;
+      ctx.body = {
+        error: 'Error de validación',
+        details: error.errors.map((e) => e.message)
+      };
+    }
+    // Error de servidor.
+    else {
+      ctx.status = 500;
+      ctx.body = { error: 'Error en el servidor' };
+    }
   }
 });
 

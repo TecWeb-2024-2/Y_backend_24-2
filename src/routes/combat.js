@@ -55,8 +55,19 @@ router.post('/', async (ctx) => {
     ctx.body = combat;
   }
   catch (error) {
-    ctx.status = 500;
-    ctx.body = { error: error.message };
+    // Error de validación.
+    if (error.name === 'SequelizeValidationError') {
+      ctx.status = 422;
+      ctx.body = {
+        error: 'Error de validación',
+        details: error.errors.map((e) => e.message)
+      };
+    }
+    // Error de servidor.
+    else {
+      ctx.status = 500;
+      ctx.body = { error: 'Error en el servidor' };
+    }
   }
 });
 
@@ -74,8 +85,19 @@ router.put('/:id', async (ctx) => {
       ctx.status = 200;
       ctx.body = combat;
   } catch (error) {
+      // Error de validación.
+    if (error.name === 'SequelizeValidationError') {
+      ctx.status = 422;
+      ctx.body = {
+        error: 'Error de validación',
+        details: error.errors.map((e) => e.message)
+      };
+    }
+    // Error de servidor.
+    else {
       ctx.status = 500;
-      ctx.body = { error: error.message };
+      ctx.body = { error: 'Error en el servidor' };
+    }
   }
 });
 
