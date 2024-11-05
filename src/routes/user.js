@@ -45,31 +45,6 @@ router.get('/:id', async (ctx) => {
     }
 });
 
-// Método POST User.
-router.post('/', async (ctx) => {
-
-    try {
-        // Extraer los datos del usuario.
-        const user = await User.create(ctx.request.body);
-        ctx.status = 201;
-        ctx.body = user;
-    } catch (error) {
-        // Error de validación.
-    if (error.name === 'SequelizeValidationError') {
-        ctx.status = 422;
-        ctx.body = {
-          error: 'Error de validación',
-          details: error.errors.map((e) => e.message)
-        };
-      }
-      // Error de servidor.
-      else {
-        ctx.status = 500;
-        ctx.body = { error: 'Error en el servidor' };
-      }
-    }
-});
-
 // Delete user
 router.delete('/:id', async (ctx) => {
     try {

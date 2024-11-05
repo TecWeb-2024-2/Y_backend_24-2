@@ -2,10 +2,11 @@
 const {
   Model
 } = require('sequelize');
+
 module.exports = (sequelize, DataTypes) => {
   class Room extends Model {
+    
     static associate(models) {
-
       Room.belongsTo(models.Player, {
         foreignKey: 'player1_id',
         as: 'player1',
@@ -31,5 +32,6 @@ module.exports = (sequelize, DataTypes) => {
     sequelize,
     modelName: 'Room',
   });
+
   return Room;
 };
