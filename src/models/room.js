@@ -27,7 +27,11 @@ module.exports = (sequelize, DataTypes) => {
 
   Room.init({
     player1_id: DataTypes.INTEGER,
-    player2_id: DataTypes.INTEGER
+    player2_id: DataTypes.INTEGER,
+    title: {
+      type: DataTypes.STRING,
+      defaultValue: 'SalaDefault'
+    }
   }, {
     sequelize,
     modelName: 'Room',
