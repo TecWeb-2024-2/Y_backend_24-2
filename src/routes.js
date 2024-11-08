@@ -34,14 +34,16 @@ const router = new Router();
 // Example
 // Conectamos el router de welcome al router principal
 router.use("/welcome", welcome.routes());
-
 router.use(authRoutes.routes());
+
+// Desde esta linea en adelante, todas las rutas requieren un JWT 
+router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }))
+
 router.use('/administrators', administrator.routes());
 router.use('/boards', board.routes());
 router.use('/combats', combat.routes());
 router.use('/pieces', piece.routes());
 router.use('/piecestatuses', piecestatus.routes());
-router.use('/players', player.routes());
 router.use('/playerpieces', playerpiece.routes());
 router.use('/rooms', room.routes());
 router.use('/sessions', session.routes());
@@ -49,9 +51,7 @@ router.use('/skills', skill.routes());
 router.use('/skillstatuses', skillstatus.routes());
 router.use('/squares', square.routes());
 router.use('/squarestatuses', squarestatus.routes());
-
-// Desde esta linea en adelante, todas las rutas requieren un JWT 
-router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }))
+router.use('/players', player.routes());
 router.use('/users', user.routes());
 router.use('/scope-example', scopeProtectedRoutes.routes())
 
