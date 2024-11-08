@@ -2,7 +2,7 @@ const Router = require('koa-router');
 const jwt = require('jsonwebtoken');
 const dotenv = require('dotenv');
 const bcrypt = require('bcrypt');
-const { User } = require('../models'); 
+const { Player } = require('../models'); 
 
 dotenv.config();
 
@@ -12,9 +12,9 @@ router.post("authentication.signup", '/signup', async (ctx) => {
     const authInfo = ctx.request.body;
 
     // Verificar si el usuario ya existe por correo electrónico
-    let user = await User.findOne({ where: { email: authInfo.email } });
-    if (user) {
-        ctx.body = `The user with the email '${authInfo.email}' already exists`;
+    let player = await Player.findOne({ where: { email: authInfo.email } });
+    if (player) {
+        ctx.body = `The player with the email '${authInfo.email}' already exists`;
         ctx.status = 400;
         return;
     }
@@ -23,15 +23,16 @@ router.post("authentication.signup", '/signup', async (ctx) => {
         const saltRounds = 10;
         const hashPassword = await bcrypt.hash(authInfo.password, saltRounds);
         // Crear el usuario con la contraseña hasheada
-        user = await User.create({
+        player = await Player.create({
             name: authInfo.username,
             email: authInfo.email,
             password: hashPassword,
             description: authInfo.description
         });
         ctx.body = {
-            username: user.name,
-            email: user.email
+            username: player.name,
+            email: player.email,
+            "player_id": player.id  // Devuelve el id del player
         };
         ctx.status = 201;
     } catch (error) {
@@ -42,13 +43,13 @@ router.post("authentication.signup", '/signup', async (ctx) => {
 
 router.post("authentication.login", "/login", async (ctx) => {
     const authInfo = ctx.request.body;
-    let user;
+    let player;
 
     try {
-        // Buscar el usuario por correo electrónico
-        user = await User.findOne({ where: { email: authInfo.email } });
-        if (!user) {
-            ctx.body = `The user with the email '${authInfo.email}' was not found`;
+        // Buscar el player por correo electrónico
+        player = await Player.findOne({ where: { email: authInfo.email } });
+        if (!player) {
+            ctx.body = `The player with the email '${authInfo.email}' was not found`;
             ctx.status = 404; 
             return;
         }
@@ -59,7 +60,7 @@ router.post("authentication.login", "/login", async (ctx) => {
     }
 
     // Comparar la contraseña proporcionada con la almacenada
-    const validPassword = await bcrypt.compare(authInfo.password, user.password);
+    const validPassword = await bcrypt.compare(authInfo.password, player.password);
     if (!validPassword) {
         ctx.body = "Incorrect password";
         ctx.status = 401; // Credenciales incorrectas
@@ -73,7 +74,7 @@ router.post("authentication.login", "/login", async (ctx) => {
         { scope: ['user'] },
         JWT_PRIVATE_KEY,
         { 
-            subject: user.id.toString(), 
+            subject: player.id.toString(), 
             expiresIn: expirationSeconds 
         }
     );
@@ -82,6 +83,7 @@ router.post("authentication.login", "/login", async (ctx) => {
         "access_token": token,
         "token_type": "Bearer",
         "expires_in": expirationSeconds,
+        "player_id": player.id  // Devuelve el id del player
     };
     ctx.status = 200;
 });

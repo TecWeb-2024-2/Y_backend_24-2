@@ -48,6 +48,7 @@ module.exports = (sequelize, DataTypes) => {
     email: {
       type: DataTypes.STRING,
       allowNull: false,
+      unique: true, 
       validate: {
         isEmail: {
           args: true,
@@ -62,12 +63,6 @@ module.exports = (sequelize, DataTypes) => {
     password: {
       type: DataTypes.STRING,
       allowNull: false,
-      validate: {
-        len: {
-          args: [6, 20],
-          msg: 'La contraseña debe tener entre 6 y 20 caracteres'
-        },
-      },
     },
     level: {
       type: DataTypes.INTEGER,
