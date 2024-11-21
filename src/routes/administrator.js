@@ -63,6 +63,12 @@ router.post('/', async (ctx) => {
     }
 
     try {
+        if ( authInfo.password.length < 6 ) {
+            ctx.body = 'La contrasena debe tener al menos 6 caracteres';
+            ctx.status = 400;
+            return;
+        }
+        
         const saltRounds = 10;
         const hashPassword = await bcrypt.hash(authInfo.password, saltRounds);
         // Crear el usuario con la contraseña hasheada
