@@ -35,11 +35,11 @@ const router = new Router();
 // Conectamos el router de welcome al router principal
 router.use("/welcome", welcome.routes());
 router.use(authRoutes.routes());
+router.use('/administrators', administrator.routes());
 
 // Desde esta linea en adelante, todas las rutas requieren un JWT 
 router.use(jwtMiddleware({ secret: process.env.JWT_SECRET }))
 
-router.use('/administrators', administrator.routes());
 router.use('/boards', board.routes());
 router.use('/combats', combat.routes());
 router.use('/pieces', piece.routes());
