@@ -8,47 +8,6 @@ dotenv.config();
 
 const router = new Router();
 
-// Método GET Administrators.
-router.get('/', async (ctx) => {
-    
-    try {
-        // Extraer todos los administradores.
-        const administrators = await Administrator.findAll();
-
-        // Verificar si existen recursos.
-        if (administrators.length === 0) {
-            ctx.status = 404;
-            ctx.body = { message: 'No hay administradores registrados.' };
-        } else {
-            ctx.status = 200;
-            ctx.body = administrators;
-        }
-    } catch (error) {
-        ctx.status = 500;
-        ctx.body = { error: error.message };
-    }
-});
-
-// Método GET Administrator.
-router.get('/:id', async (ctx) => {
-
-    try {
-        // Extraer el administrator por id.
-        const administrator = await Administrator.findByPk(ctx.params.id);
-
-        // Verificar si existe el recurso.
-        if (!administrator) {
-            ctx.status = 404;
-            ctx.body = { message: 'El administrator no existe.' };
-        } else {
-            ctx.status = 200;
-            ctx.body = administrator;
-        }
-    } catch (error) {
-        ctx.status = 500;
-        ctx.body = { error: error.message };
-    }
-});
 
 // Método POST Administrator.
 router.post('/', async (ctx) => {
@@ -145,25 +104,5 @@ router.post('/login', async (ctx) => {
     };
     ctx.status = 200;
 })
-
-// Delete administrator
-router.delete('/:id', async (ctx) => {
-    try {
-        const administrator = await Administrator.findByPk(ctx.params.id);
-  
-        if (!administrator) {
-            ctx.status = 404;
-            ctx.body = { message: 'Administrador no encontrado' };
-            return;
-        }
-  
-        await administrator.destroy();
-        ctx.status = 204;
-        ctx.body = { message: 'Administrador eliminado' };
-    } catch (error) {
-        ctx.status = 500;
-        ctx.body = { error: error.message };
-    }
-  });
 
 module.exports = router;
