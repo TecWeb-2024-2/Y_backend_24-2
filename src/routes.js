@@ -24,7 +24,6 @@ const skill = require('./routes/skill');
 const skillstatus = require('./routes/skillstatus');
 const square = require('./routes/square');
 const squarestatus = require('./routes/squarestatus');
-const user = require('./routes/user');
 
 const router = new Router();
 
@@ -52,7 +51,6 @@ router.use('/skillstatuses', skillstatus.routes());
 router.use('/squares', square.routes());
 router.use('/squarestatuses', squarestatus.routes());
 router.use('/players', player.routes());
-router.use('/users', user.routes());
 router.use('/scope-example', scopeProtectedRoutes.routes())
 
 
