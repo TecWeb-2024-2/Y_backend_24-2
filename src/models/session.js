@@ -37,23 +37,23 @@ module.exports = (sequelize, DataTypes) => {
             throw new Error('La duración debe estar en formato HH:MM:SS');
           }
         },
-        maxTime(value) {
-          const maxTime = '02:00:00'; // Two hours max.
-          if (value > maxTime) {
-            throw new Error('La duración no puede exceder las 2 horas');
-          }
-        },
         minTime(value) {
           const minTime = '00:00:00'; // Time cannot be negative.
           if (value < minTime) {
             throw new Error('La duración debe ser iniciada en 00:00:00');
           }
         },
+        maxTime(value) {
+          const maxTime = '02:00:00'; // Two hours max.
+          if (value > maxTime) {
+            throw new Error('La duración no puede exceder las 2 horas');
+          }
+        },
       },
     },
     start_time: {
       type: DataTypes.TIME,
-      defaultValue: DataTypes.NOW,
+      defaultValue: DataTypes.TIME.NOW,
     },
     end_time: {
       type: DataTypes.TIME,
