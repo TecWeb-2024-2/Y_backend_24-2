@@ -57,14 +57,16 @@ router.post('/', async (ctx) => {
     // Emitir un mensaje a todos los clientes conectados mediante WebSocket
     const wss = getWss();
     console.log("Sending message to clients from room");
-    console.log(wss);
-    console.log(wss.clients);
+    //console.log(wss);
+    //console.log(wss.clients);
     if (wss && wss.clients.size > 0) {
+      const sentClients = new Set(); // Para rastrear los clientes a los que ya se envió el mensaje
       wss.clients.forEach(client => {
-        if (client.readyState === WebSocket.OPEN) {
-          // Enviar un mensaje de notificación a todos los clientes
-          console.log('Sending roomCreated message to client', client);
+        if (client.readyState === WebSocket.OPEN && !sentClients.has(client)) {
+          // Enviar un mensaje de notificación y registrar al cliente
+          console.log('Sending roomCreated message to client');
           client.send(JSON.stringify({ type: 'roomCreated', payload: room }));
+          sentClients.add(client);
         }
       });
     }
