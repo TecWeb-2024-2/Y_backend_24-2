@@ -103,6 +103,17 @@ router.put('/:id', async (ctx) => {
       }
 
       await room.update(ctx.request.body);
+
+      // Emitir mensaje WebSocket para notificar cambios en la sala
+      const wss = getWss();
+      if (wss && wss.clients.size > 0) {
+          wss.clients.forEach(client => {
+              if (client.readyState === WebSocket.OPEN) {
+                  client.send(JSON.stringify({ type: 'roomUpdated', payload: room }));
+              }
+          });
+      }
+
       ctx.status = 200;
       ctx.body = room;
   } catch (error) {
