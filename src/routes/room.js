@@ -1,6 +1,6 @@
 const Router = require('koa-router');
 const { Room } = require('../models');
-
+const { wss } = require('../index'); // Importa la instancia de WebSocket Server
 
 const router = new Router();
 
@@ -50,12 +50,25 @@ router.get('/:id', async (ctx) => {
 // Post room
 router.post('/', async (ctx) => {
   try {
+    console.log("Cuerpo de la solicitud:", ctx.request.body);  // Ver qué datos llegan
     const room = await Room.create(ctx.request.body);
+
+    // Emitir un mensaje a todos los clientes conectados mediante WebSocket
+    if (wss.clients.size > 0) {
+      wss.clients.forEach(client => {
+        if (client.readyState === WebSocket.OPEN) {
+          // Enviar un mensaje de notificación a todos los clientes
+          client.send(JSON.stringify({ message: 'roomCreated', room }));
+        }
+      });
+    }
+
     ctx.status = 201;
     ctx.body = room;
   }
   catch (error) {
-    // Error de validación.
+    console.error("Error al crear la sala:", error);  // Mostrar el error completo
+    // Error de validación
     if (error.name === 'SequelizeValidationError') {
       ctx.status = 422;
       ctx.body = {
@@ -63,7 +76,7 @@ router.post('/', async (ctx) => {
         details: error.errors.map((e) => e.message)
       };
     }
-    // Error de servidor.
+    // Error de servidor
     else {
       ctx.status = 500;
       ctx.body = { error: 'Error en el servidor' };

@@ -14,6 +14,9 @@ const server = http.createServer(app.callback());
 // Crear un servidor WebSocket asociado con el servidor HTTP
 const wss = new WebSocket.Server({ server });
 
+// Exportar la instancia de wss para que pueda ser usada en otros archivos
+module.exports.wss = wss;
+
 // Configurar WebSocket
 wss.on('connection', (ws) => {
   console.log('A new client connected.');
@@ -37,15 +40,7 @@ db.sequelize
         return console.error("Failed to start the server:", error);
       }
       console.log(`Listening on port ${PORT}`);
-
-      // Intentar conectar WebSocket
-      try {
-        wss.on('listening', () => {
-          console.log('WebSocket server started successfully!');
-        });
-      } catch (wsError) {
-        console.error('Failed to start WebSocket server:', wsError);
-      }
+      console.log('WebSocket server started successfully!'); // Se agrega aquí
     });
   })
   .catch((error) => {
