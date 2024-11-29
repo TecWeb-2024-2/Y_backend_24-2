@@ -63,7 +63,8 @@ router.post('/', async (ctx) => {
       wss.clients.forEach(client => {
         if (client.readyState === WebSocket.OPEN) {
           // Enviar un mensaje de notificación a todos los clientes
-          client.send(JSON.stringify({ message: 'roomCreated', room }));
+          console.log('Sending roomCreated message to client', client);
+          client.send(JSON.stringify({ type: 'roomCreated', payload: room }));
         }
       });
     }
