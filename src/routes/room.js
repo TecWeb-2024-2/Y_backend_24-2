@@ -1,6 +1,7 @@
 const Router = require('koa-router');
 const { Room } = require('../models');
-const { wss } = require('../index'); // Importa la instancia de WebSocket Server
+const { getWss } = require('../services/websocket');
+const WebSocket = require('ws');
 
 const router = new Router();
 
@@ -54,7 +55,11 @@ router.post('/', async (ctx) => {
     const room = await Room.create(ctx.request.body);
 
     // Emitir un mensaje a todos los clientes conectados mediante WebSocket
-    if (wss.clients.size > 0) {
+    const wss = getWss();
+    console.log("Sending message to clients from room");
+    console.log(wss);
+    console.log(wss.clients);
+    if (wss && wss.clients.size > 0) {
       wss.clients.forEach(client => {
         if (client.readyState === WebSocket.OPEN) {
           // Enviar un mensaje de notificación a todos los clientes
