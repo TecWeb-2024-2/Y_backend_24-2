@@ -17,11 +17,6 @@ module.exports = (sequelize, DataTypes) => {
         as: 'room2',
         ondDelete: 'CASCADE',
       });
-
-      Player.hasMany(models.PlayerPiece, {
-        foreignKey: 'player_id',
-        as: 'playerPieces',
-      });
     }
   }
 
