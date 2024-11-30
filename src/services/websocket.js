@@ -11,7 +11,7 @@ function initializeWebSocketServer(server) {
 
   wss.on('connection', (ws) => {
     const clientId = uuidv4(); // Genera un identificador único para el cliente
-    clients.set(clientId, ws); // Guarda la conexión en el mapa de clientes
+    clients.set(clientId, { ws, playerId: null }); // Almacena el cliente con un objeto que incluye playerId
     console.log(`Client connected with ID: ${clientId}`);
 
     // Enviar un mensaje de bienvenida al cliente junto con su ID
@@ -29,9 +29,12 @@ function initializeWebSocketServer(server) {
         const parsedMessage = JSON.parse(message);
   
         if (parsedMessage.type === 'startgame') {
-          handleStartGame(clientId, parsedMessage);
+          handleStartGame(clientId, parsedMessage); // Aquí pasamos clientId y el mensaje
         } else if (parsedMessage.type === 'joinRoom') {
-          console.log(`Client ${clientId} joining Room:`, parsedMessage);
+          const { playerId, roomId } = parsedMessage.payload; // Recibe el playerId y roomId
+          console.log(`Received joinRoom message: playerId=${playerId}, roomId=${roomId}`);
+          clients.set(clientId, { ...clients.get(clientId), playerId, roomId }); // Almacena el playerId y roomId
+          console.log(`Player ${playerId} has joined room ${roomId} with clientId ${clientId}`);
         } else {
           console.log(`Received unknown message type from ${clientId}:`, parsedMessage);
         }
@@ -56,22 +59,45 @@ function initializeWebSocketServer(server) {
 function handleStartGame(clientId, message) {
   console.log(`Starting game for client ${clientId} with data:`, message);
 
-  const { gameId } = message.payload;
+  const { gameId, roomId } = message.payload; // Obtenemos el roomId directamente del mensaje
 
-  console.log(`gameId received from fronted: ${gameId}`);
+  // Aseguramos que el roomId sea un número (entero)
+  const roomIdAsNumber = Number(roomId);
 
-  const response = {
-    type: 'startgame_ack',
-    message: 'Game started successfully',
-    gameId: gameId, // Devuelve el gameId recibido en el mensaje por el cliente que crea el juego
-    clientId,
-  };
+  // Obtener el cliente que inicia la partida
+  const initiatingClient = clients.get(clientId);
+  if (!initiatingClient) {
+    console.error(`No se encontró el cliente ${clientId}.`);
+    return;
+  }
 
-  // Enviar una confirmación al cliente
-  const client = clients.get(clientId);
-  if (client && client.readyState === WebSocket.OPEN) {
-    client.send(JSON.stringify(response));
-    console.log(`Starting game message sent to the client`);
+  console.log(Array.from(clients.entries()));
+
+  // Buscar al cliente B que está en la misma sala (roomId)
+  const targetClientId = Array.from(clients.entries())
+    .find(([id, client]) => client.roomId === roomIdAsNumber && id !== clientId)?.[0]; // Buscar al cliente B
+
+  if (!targetClientId) {
+    console.error(`No se encontró otro cliente en la sala ${roomIdAsNumber}.`);
+    return;
+  } else {
+    console.log(`Cliente B encontrado: ${targetClientId}`);
+  }
+
+  const targetClient = clients.get(targetClientId);
+
+  if (targetClient && targetClient.ws.readyState === WebSocket.OPEN) {
+    // Enviar el mensaje de inicio al cliente B
+    const response = {
+      type: 'startgame_ack',
+      message: 'Game started successfully',
+      gameId,
+      initiator: clientId, // ID del cliente que inició la partida
+    };
+    targetClient.ws.send(JSON.stringify(response));
+    console.log(`Mensaje enviado al cliente objetivo ${targetClientId}.`, response);
+  } else {
+    console.error(`El cliente objetivo ${targetClientId} no está conectado.`);
   }
 }
 
