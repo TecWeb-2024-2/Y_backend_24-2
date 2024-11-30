@@ -6,15 +6,9 @@ module.exports = (sequelize, DataTypes) => {
   class Piece extends Model {
     static associate(models) {
 
-      Piece.belongsTo(models.Square, {
-        foreignKey: 'square_id',
-        as: 'square',
-      });
-
-      Piece.hasOne(models.PlayerPiece, {
-        foreignKey: 'piece_id',
-        as: 'playerPiece',
-        onDelete: 'CASCADE',
+      Piece.belongsTo(models.Session, {
+        foreignKey: 'session_id',
+        as: 'session',
       });
 
       Piece.hasOne(models.PieceStatus, {
@@ -44,7 +38,7 @@ module.exports = (sequelize, DataTypes) => {
   }
 
   Piece.init({
-    square_id: DataTypes.INTEGER,
+    session_id: DataTypes.INTEGER,
     name: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -69,6 +63,32 @@ module.exports = (sequelize, DataTypes) => {
         isIn: {
           args: [['blanco', 'negro']],
           msg: 'El color de la pieza debe ser "blanco" o "negro".'
+        }
+      }
+    },
+    row: {
+      type: DataTypes.INTEGER,
+      validate: {
+        min: {
+          args: [0],
+          msg: 'La fila debe estar entre 0 y 7'
+        },
+        max: {
+          args: [7],
+          msg: 'La fila debe estar entre 0 y 7'
+        }
+      }
+    },
+    column: {
+      type: DataTypes.INTEGER,
+      validate: {
+        min: {
+          args: [0],
+          msg: 'La columna debe estar entre 0 y 7'
+        },
+        max: {
+          args: [7],
+          msg: 'La columna debe estar entre 0 y 7'
         }
       }
     },
