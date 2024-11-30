@@ -10,12 +10,6 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: 'room_id',
         as: 'room',
       });
-      
-      Session.hasOne(models.Board, {
-        foreignKey: 'session_id',
-        as: 'board',
-        onDelete: 'CASCADE',
-      });
 
       Session.hasMany(models.Combat, {
         foreignKey: 'session_id',
