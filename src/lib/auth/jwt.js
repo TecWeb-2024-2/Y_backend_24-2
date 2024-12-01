@@ -3,11 +3,23 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-function getJWTScope(token){
-    const secret = process.env.JWT_SECRET;
-    var payload = jwt.verify(token, secret);
-    return payload.scope;
+function getJWTScope(token) {
+    try {
+        const secret = process.env.JWT_SECRET;
+        const payload = jwt.verify(token, secret);  
+        console.log("Decoded Payload:", payload); 
+
+        if (!payload.scope) {
+            throw new Error('Scope is missing in the token');
+        }
+        return payload.scope;
+    } catch (error) {
+        console.error('Error verifying JWT:', error.message);
+        throw new Error('Invalid token');
+    }
 }
+
+
 
 async function isUser(ctx, next){
     await next();

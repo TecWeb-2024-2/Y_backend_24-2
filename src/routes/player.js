@@ -1,5 +1,6 @@
 const Router = require('koa-router');
 const { Player } = require('../models');
+const { isAdmin } = require('../lib/auth/jwt');
 
 
 const router = new Router();
@@ -102,7 +103,7 @@ router.put('/:id', async (ctx) => {
 });
 
 // Delete player
-router.delete('/:id', async (ctx) => {
+router.delete('/:id', isAdmin, async (ctx) => {
   try {
       const player = await Player.findByPk(ctx.params.id);
 
