@@ -48,6 +48,9 @@ function initializeWebSocketServer(server) {
         } else if (parsedMessage.type === 'endCombat') {
           console.log(`Terminado combate desde clientId: ${clientId}`);
           handleEndCombat(clientId, parsedMessage.payload); // Implementar lógica específica
+        } else if (parsedMessage.type === 'updatePieceStatus') {
+          console.log(`actualizando estado de la pieza para clientId: ${clientId}`);
+          handleUpdatePieceStatus(clientId, parsedMessage.payload);
         } else {
           console.log(`Received unknown message type from ${clientId}:`, parsedMessage);
         }
@@ -215,6 +218,42 @@ function handleEndCombat(clientId, payload) {
   }
 }
 
+
+function handleUpdatePieceStatus(clientId, payload) {
+  console.log(`Manejando actualización de estado de pieza para clientId: ${clientId}`);
+  console.log(payload);
+
+  const { target, life, defense } = payload;
+
+  // Obtener el cliente objetivo (el que no tiene el mismo clientId)
+  const targetClientId = Array.from(clients.entries())
+    .find(([id, client]) => id !== clientId)?.[0]; // Buscar un cliente cuyo id no sea clientId
+
+  if (!targetClientId) {
+    console.error(`No se encontró un cliente objetivo para el cliente ${clientId}.`);
+    console.log('Estado actual de clients:', Array.from(clients.entries())); // **Imprime el estado**
+    return;
+  } else {
+    console.log(`Cliente encontrado con id ${targetClientId}`);
+  }
+
+  const targetClient = clients.get(targetClientId);
+
+  if (targetClient && targetClient.ws.readyState === WebSocket.OPEN) {
+    console.log(`Enviando actualizacion de estado al cliente ${targetClientId}`);
+    const type = 'updatePieceStatus'
+    targetClient.ws.send(
+      JSON.stringify({
+        type: type,
+        payload: { type, target, life, defense }, // Aquí se usan las variables desestructuradas
+      })
+    );
+  } else {
+    console.error(`No se encontró o no está conectado otro cliente con ID ${targetClientId}.`);
+  }
+
+  console.log(`Actualización de estado propagada para clientId ${targetClientId}:`, payload);
+}
 
 
 function getWss() {
