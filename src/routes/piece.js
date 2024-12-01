@@ -1,5 +1,5 @@
 const Router = require('koa-router');
-const { Piece } = require('../models');
+const { Piece, PieceStatus } = require('../models');
 
 const router = new Router();
 
@@ -46,6 +46,34 @@ router.get('/:id', async (ctx) => {
     ctx.body = { error: error.message };
   }
 });
+
+// Get status from piece
+router.get('/:id/status', async (ctx) => {
+  try {
+    const piece = await Piece.findByPk(ctx.params.id);
+    if (!piece) {
+      ctx.status = 404;
+      ctx.body = { message: 'Pieza no encontrada' };
+    }
+    else {
+      const pieceStatus = await PieceStatus.findOne({
+        where: { piece_id: piece.id }
+      });
+      if (!pieceStatus) {
+        ctx.status = 404;
+        ctx.body = { message: `Status no encontrado para la pieza ${piece.id}` };
+      }
+      else {
+        ctx.status = 200;
+        ctx.body = pieceStatus;
+      }
+    }
+  }
+  catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+})
 
 // Post piece
 router.post('/', async (ctx) => {
