@@ -142,7 +142,7 @@ function handleMakeMove(clientId, payload) {
     console.error(`No se encontró o no está conectado otro cliente con ID ${targetClientId}.`);
   }
 
-  console.log(`Movimiento propagado para clientId ${clientId}:`, payload);
+  console.log(`Movimiento propagado para clientId ${targetClientId}:`, payload);
 }
 
 
