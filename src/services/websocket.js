@@ -42,6 +42,12 @@ function initializeWebSocketServer(server) {
         } else if (parsedMessage.type === 'updateBoard') {
           console.log(`actualizando movimiento para clientId: ${clientId}`)
           handleMakeMove(clientId, parsedMessage.payload);
+        } else if (parsedMessage.type === 'startCombat') {
+          console.log(`Comenzando combate desde clientId: ${clientId}`);
+          handleStartCombat(clientId, parsedMessage.payload); // Implementar lógica específica
+        } else if (parsedMessage.type === 'endCombat') {
+          console.log(`Terminado combate desde clientId: ${clientId}`);
+          handleEndCombat(clientId, parsedMessage.payload); // Implementar lógica específica
         } else {
           console.log(`Received unknown message type from ${clientId}:`, parsedMessage);
         }
@@ -144,6 +150,71 @@ function handleMakeMove(clientId, payload) {
 
   console.log(`Movimiento propagado para clientId ${targetClientId}:`, payload);
 }
+
+function handleStartCombat(clientId, payload) {
+  const { attacker, defender, combatId } = payload;
+  console.log(attacker, defender, combatId)
+
+  // Encuentra los clientes correspondientes
+  const attackerClient = clients.get(clientId);
+  if (attackerClient){
+    console.log(`Cliente para clienteId ${clientId} encontrado: ${attackerClient}`)
+  } else {
+    console.log(`Cliente no encontrado para clienteId ${clientId}`)
+  }
+  const defenderClientId = Array.from(clients.entries())
+    .find(([id, client]) => id !== clientId)?.[0]; // Buscar un cliente cuyo id no sea clientId
+  const defenderClient = clients.get(defenderClientId);
+  
+  if (defenderClient){
+    console.log(`Cliente para clienteId ${defenderClientId} encontrado: ${defenderClient}`)
+  } else {
+    console.log(`Cliente no encontrado para clienteId ${defenderClientId}`)
+  }
+
+  if (attackerClient && defenderClient) {
+    // Mensaje para iniciar el combate
+    const startCombatMessage = JSON.stringify({
+      type: 'startCombat',
+      payload: { combatId, attacker, defender },
+    });
+
+    // Enviar al cliente defensor
+    if (defenderClient && defenderClient.ws.readyState === WebSocket.OPEN) {
+      console.log(`Enviando mensaje de startCombat de vuelta al cliente defensor`);
+      defenderClient.ws.send(startCombatMessage);
+    }
+  } else {
+    console.error("No se pudieron encontrar ambos jugadores para el combate.");
+  }
+}
+
+function handleEndCombat(clientId, payload) {
+  console.log(`Terminando combate en backend`);
+  const { combatId, winner } = payload;
+
+  const defenderClientId = Array.from(clients.entries())
+    .find(([id, client]) => id !== clientId)?.[0]; // Buscar un cliente cuyo id no sea clientId
+  const defenderClient = clients.get(defenderClientId);
+  
+  if (defenderClient){
+    console.log(`Cliente para clienteId ${defenderClientId} encontrado: ${defenderClient}`)
+  } else {
+    console.log(`Cliente no encontrado para clienteId ${defenderClientId}`)
+  }
+
+  const endCombatMessage = JSON.stringify({
+    type: 'endCombat',
+    payload: { combatId, winner },
+  });
+
+  // Enviar al cliente defensor
+  if (defenderClient && defenderClient.ws.readyState === WebSocket.OPEN) {
+    console.log(`Enviando mensaje de endCombat de vuelta al cliente defensor`);
+    defenderClient.ws.send(endCombatMessage);
+  }
+}
+
 
 
 function getWss() {
