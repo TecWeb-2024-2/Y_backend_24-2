@@ -51,6 +51,9 @@ function initializeWebSocketServer(server) {
         } else if (parsedMessage.type === 'updatePieceStatus') {
           console.log(`actualizando estado de la pieza para clientId: ${clientId}`);
           handleUpdatePieceStatus(clientId, parsedMessage.payload);
+        } else if (parsedMessage.type === 'endGame') {
+            console.log(`Terminado game desde clientId: ${clientId}`);
+            handleEndGame(clientId, parsedMessage.payload); // Lógica de fin de combate
         } else {
           console.log(`Received unknown message type from ${clientId}:`, parsedMessage);
         }
@@ -254,6 +257,29 @@ function handleUpdatePieceStatus(clientId, payload) {
 
   console.log(`Actualización de estado propagada para clientId ${targetClientId}:`, payload);
 }
+
+const handleEndGame = (clientId, payload) => {
+  console.log(`Terminando juego, solicitud recibida del clientId: ${clientId}`);
+  const { winner, loser, stats } = payload;
+
+  // Iterar sobre todos los clientes y enviarles el mensaje de fin de juego
+  clients.forEach((client, id) => {
+    // No enviar el mensaje al cliente que originó la solicitud
+    if (id !== clientId) {
+      console.log(`Enviando fin de combate a clientId: ${id}`);
+      client.ws.send(JSON.stringify({
+          type: 'endGame',
+          payload: {
+              winner,
+              loser,
+              stats
+          }
+      }));
+    }
+  });
+};
+
+
 
 
 function getWss() {
