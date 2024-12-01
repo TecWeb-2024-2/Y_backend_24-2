@@ -1,6 +1,10 @@
 # Y_backend_24-2
 
 - **Nombre Grupo**: Y
+- **Miembros:**
+  - Eduardo Sepúlveda - esep@uc.cl
+  - Kael Fernández - kael.fernndez@uc.cl
+  - Jean Fuentes - jhfuentes@uc.cl
 - ***Link API***: https://y-backend-24-2.onrender.com
 
 *Es importante aclarar que la API del backend subida en [render](https://render.com/) solo acepta solicitudes de nuestra aplicación subida en [netlify](https://www.netlify.com/), es decir, solo acepta solicitudes provenientes de https://dreamy-dolphin-06cbeb.netlify.app*.

@@ -9,21 +9,27 @@ module.exports = {
         primaryKey: true,
         type: Sequelize.INTEGER
       },
-      square_id: {
+      session_id: {
         type: Sequelize.INTEGER,
         references: {
-          model: 'Squares',
+          model: 'Sessions',
           key: 'id'
         },
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE',
-        allowNull: true
+        allowNull: false
       },
       name: {
         type: Sequelize.STRING
       },
       color: {
         type: Sequelize.STRING
+      },
+      row: {
+        type: Sequelize.INTEGER
+      },
+      column: {
+        type: Sequelize.INTEGER
       },
       life: {
         type: Sequelize.INTEGER

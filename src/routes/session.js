@@ -1,5 +1,5 @@
 const Router = require('koa-router');
-const { Session } = require('../models');
+const { Session, Piece } = require('../models');
 
 
 const router = new Router();
@@ -46,6 +46,34 @@ router.get('/:id', async (ctx) => {
     ctx.body = { error: error.message };
   }
 });
+
+// Get all pieces from session
+router.get('/:id/pieces', async (ctx) => {
+  try {
+    const session = await Session.findByPk(ctx.params.id);
+    if (!session) {
+      ctx.status = 404;
+      ctx.body = { message: 'Sesión de juego no encontrada' };
+    }
+    else {
+      const pieces = await Piece.findAll({
+        where: { session_id: session.id }
+      });
+      if (pieces.length == 0) {
+        ctx.status = 404;
+        ctx.body = { message: `Piezas no encontradas para la sesión ${session.id}` };
+      }
+      else {
+        ctx.status = 200;
+        ctx.body = pieces;
+      }
+    }
+  }
+  catch (error) {
+    ctx.status = 500;
+    ctx.body = { error: error.message };
+  }
+})
 
 // Post session
 router.post('/', async (ctx) => {

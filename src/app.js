@@ -1,4 +1,4 @@
-const koa = require('koa');
+const Koa = require('koa');
 const KoaLogger = require('koa-logger');
 const { koaBody } = require('koa-body');
 const router = require('./routes.js');
@@ -8,7 +8,7 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-const app = new koa();
+const app = new Koa();
 
 // Configura CORS para permitir el origen del frontend
 app.use(cors({
@@ -23,10 +23,6 @@ app.use(koaBody());
 
 // koa-router
 app.use(router.routes());
+app.use(router.allowedMethods()); 
 
-// Middlewares perzonalidos ...
-app.use((ctx, next) => {
-  ctx.body = "Hello, world!";
-});
-
-module.exports = app;
+module.exports = app; // Exporta la instancia de Koa

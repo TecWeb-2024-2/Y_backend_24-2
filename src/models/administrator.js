@@ -45,16 +45,9 @@ module.exports = (sequelize, DataTypes) => {
     password: {
       type: DataTypes.STRING,
       allowNull: false,
-      validate: {
-        len: {
-          args: [6, 20],
-          msg: 'La contraseña debe tener entre 6 y 20 caracteres'
-        },
-      },
     },
     designated_areas: {
       type: DataTypes.STRING,
-      allowNull: false,
     },
   }, {
     sequelize,
