@@ -223,7 +223,7 @@ function handleUpdatePieceStatus(clientId, payload) {
   console.log(`Manejando actualización de estado de pieza para clientId: ${clientId}`);
   console.log(payload);
 
-  const { target, life, defense } = payload;
+  const { target, next_target, life, defense } = payload;
 
   // Obtener el cliente objetivo (el que no tiene el mismo clientId)
   const targetClientId = Array.from(clients.entries())
@@ -245,7 +245,7 @@ function handleUpdatePieceStatus(clientId, payload) {
     targetClient.ws.send(
       JSON.stringify({
         type: type,
-        payload: { type, target, life, defense }, // Aquí se usan las variables desestructuradas
+        payload: { type, target, next_target, life, defense }, // Aquí se usan las variables desestructuradas
       })
     );
   } else {
