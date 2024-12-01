@@ -33,8 +33,15 @@ function initializeWebSocketServer(server) {
         } else if (parsedMessage.type === 'joinRoom') {
           const { playerId, roomId } = parsedMessage.payload; // Recibe el playerId y roomId
           console.log(`Received joinRoom message: playerId=${playerId}, roomId=${roomId}`);
-          clients.set(clientId, { ...clients.get(clientId), playerId, roomId }); // Almacena el playerId y roomId
+          const client = clients.get(clientId);
+          if (client) {
+            client.playerId = playerId;
+            client.roomId = roomId;
+          }
           console.log(`Player ${playerId} has joined room ${roomId} with clientId ${clientId}`);
+        } else if (parsedMessage.type === 'updateBoard') {
+          console.log(`actualizando movimiento para clientId: ${clientId}`)
+          handleMakeMove(clientId, parsedMessage.payload);
         } else {
           console.log(`Received unknown message type from ${clientId}:`, parsedMessage);
         }
@@ -100,6 +107,44 @@ function handleStartGame(clientId, message) {
     console.error(`El cliente objetivo ${targetClientId} no está conectado.`);
   }
 }
+
+function handleMakeMove(clientId, payload) {
+  console.log(`Manejando movimiento de pieza para clientId: ${clientId}`);
+  console.log(payload);
+  
+  // Asegúrate de que el payload tiene las propiedades correctas
+  const { fromRow, fromCol, toRow, toCol } = payload; // Aquí desestructuramos el payload directamente
+
+  // Obtener el cliente objetivo (el que no tiene el mismo clientId)
+  const targetClientId = Array.from(clients.entries())
+    .find(([id, client]) => id !== clientId)?.[0]; // Buscar un cliente cuyo id no sea clientId
+
+  if (!targetClientId) {
+    console.error(`No se encontró un cliente objetivo para el cliente ${clientId}.`);
+    console.log('Estado actual de clients:', Array.from(clients.entries())); // **Imprime el estado**
+    return;
+  } else {
+    console.log(`Cliente encontrado con id ${targetClientId}`);
+  }
+
+  const targetClient = clients.get(targetClientId);
+
+  if (targetClient && targetClient.ws.readyState === WebSocket.OPEN) {
+    console.log(`Enviando movimiento al cliente ${targetClientId}`);
+    const type = 'updateBoard'
+    targetClient.ws.send(
+      JSON.stringify({
+        type: type,
+        payload: { type, fromRow, fromCol, toRow, toCol }, // Aquí se usan las variables desestructuradas
+      })
+    );
+  } else {
+    console.error(`No se encontró o no está conectado otro cliente con ID ${targetClientId}.`);
+  }
+
+  console.log(`Movimiento propagado para clientId ${clientId}:`, payload);
+}
+
 
 function getWss() {
   return wss;
