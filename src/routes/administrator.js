@@ -88,7 +88,7 @@ router.post('/login', async (ctx) => {
     const expirationSeconds = 1 * 60 * 60 * 24;
     const JWT_PRIVATE_KEY = process.env.JWT_SECRET;
     const token = jwt.sign(
-        { scope: ['user'] },
+        { scope: ['admin'] },
         JWT_PRIVATE_KEY,
         { 
             subject: admin.id.toString(), 
